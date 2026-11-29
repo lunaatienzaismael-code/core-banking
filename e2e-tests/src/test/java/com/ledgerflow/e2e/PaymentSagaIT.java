@@ -62,7 +62,8 @@ class PaymentSagaIT {
     }
 
     @Test
-    @DisplayName("B1 a payment above the risk amount limit is rejected before any funds are reserved and no money moves")
+    @DisplayName(
+            "B1 a payment above the risk amount limit is rejected before any funds are reserved and no money moves")
     void paymentAboveTheRiskLimitIsRejectedAndMovesNothing() {
         var debtor = api.openCustomerAccount(EUR);
         var creditor = api.openCustomerAccount(EUR);
