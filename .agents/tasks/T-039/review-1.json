@@ -1,0 +1,31 @@
+{
+  "task_id": "T-039",
+  "round": 1,
+  "base": "79b2f7b",
+  "head": "a33d8267e169a87bdaa466612c3be8be00043694",
+  "test_run": {"commit": "a33d8267e169a87bdaa466612c3be8be00043694", "status": "pass", "dirty": false},
+  "ci_e2e": "absent",
+  "verdict": "approve",
+  "summary": "Test-only change: one new e2e test in PaymentSagaIT for an over-limit payment. Limit 1000000 EUR in risk-service application.yml matches the test (1000001, funded 2000000, so only risk can reject). Reason text matches AmountRule and the saga's reason + detail format. The approved path is covered by the existing B2 test, which only passes with risk-service in the stack. Local 498/498 on a clean tree at HEAD; no CI e2e check run yet, and the required check blocks the merge.",
+  "acceptance_criteria": [
+    {
+      "id": "B1",
+      "status": "met",
+      "evidence": "Rejection: new test asserts REJECTED, reason contains 'exceeds the limit' (AmountRule.java:35 via AdvancePaymentSagaService.java:74), and both balances unchanged. Approval: B2 test completes through the risk-service container in LedgerFlowStack.",
+      "test": "PaymentSagaIT#paymentAboveTheRiskLimitIsRejectedAndMovesNothing; PaymentSagaIT#fundedPaymentCompletesAndMovesTheAmount",
+      "file": "risk-service/src/main/java/com/ledgerflow/risk/domain/AmountRule.java",
+      "line": 32
+    }
+  ],
+  "findings": [
+    {
+      "severity": "nit",
+      "category": "testing",
+      "defect_type": "weak-assertion",
+      "file": "e2e-tests/src/test/java/com/ledgerflow/e2e/PaymentSagaIT.java",
+      "line": 76,
+      "description": "The reason is matched on free text 'exceeds the limit', which VelocityRule also emits, so it does not tell the amount rule from the velocity rule.",
+      "suggestion": "Assert startsWith(\"AMOUNT_LIMIT_EXCEEDED\"), as B3 does for INSUFFICIENT_FUNDS."
+    }
+  ]
+}
