@@ -171,3 +171,5 @@ Append-only. One line per event: `YYYY-MM-DD · <task|phase> · <event> · <deta
 2026-11-28 · T-038 · in_review · feat/T-038-saga-risk-step
 2026-11-28 · T-038 · note · e2e stack work (risk-service Dockerfile, Redis/DB in LedgerFlowStack, CI image build) moved here from T-039 per decision 0010; T-039 keeps the rejection and approved-path smoke tests
 2026-11-28 · T-038 · review-2 · approve (0 blockers, 0 majors, 0 minors) · e2e stack runs risk-service (decision 0010)
+2026-11-29 · T-038 · done · PR #100 merged
+2026-11-29 · T-039 · started · branch test/T-039-e2e-risk-smoke
