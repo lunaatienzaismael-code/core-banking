@@ -67,8 +67,13 @@ starts.
   - [x] Saga with compensation, retries + DLT, end-to-end smoke test (`e2e-tests`)
   - [x] Skill `kafka-events`; close milestone, tag `v0.4.0`
 
-- [ ] **Phase 8 — Risk and notifications (UC5)**: `risk-service` with Redis,
-      `notification-service` as a second consumer group. Tag `v0.5.0`.
+- [x] **Phase 8 — Risk control (UC5)**: `risk-service` with Redis, risk step
+      before fund reservation in the saga. Tag `v0.5.0`.
+  - [x] ADR 0014, `risk-service` skeleton, amount and velocity rules (T-035..T-037)
+  - [x] Saga risk step and e2e smoke test (T-038, T-039)
+  - `notification-service` (second consumer group on `PaymentInitiated`) is
+    descoped from this phase: the spec has no use case for it. Optional and
+    unscheduled; see decision 0013.
 
 - [ ] **Phase 9 — Operations and resilience (UC6)**: OpenTelemetry with context
       propagated over Kafka headers, business metrics + versioned Grafana

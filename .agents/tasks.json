@@ -551,7 +551,7 @@
       "phase": 8,
       "use_case": "UC5",
       "type": "test",
-      "status": "in_review",
+      "status": "done",
       "depends_on": [
         "T-037",
         "T-038"
