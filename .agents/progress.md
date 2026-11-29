@@ -177,3 +177,4 @@ Append-only. One line per event: `YYYY-MM-DD · <task|phase> · <event> · <deta
 2026-11-29 · T-039 · in_review · test/T-039-e2e-risk-smoke
 2026-11-29 · T-039 · done · PR #101 merged
 2026-11-29 · phase 8 · closed · notification-service descoped (decision 0013)
+2026-11-29 · phase 9 · planned · UC6 → T-040..T-041

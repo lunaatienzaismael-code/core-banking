@@ -561,6 +561,34 @@
       "branch": "test/T-039-e2e-risk-smoke",
       "pr": 101,
       "review_rounds": 1
+    },
+    {
+      "id": "T-040",
+      "title": "Ledger sums to zero per currency",
+      "phase": 9,
+      "use_case": "UC6",
+      "type": "feat",
+      "status": "todo",
+      "depends_on": [],
+      "acceptance_criteria": ["AC6.1"],
+      "issue": null,
+      "branch": null,
+      "pr": null,
+      "review_rounds": 0
+    },
+    {
+      "id": "T-041",
+      "title": "Report stuck payments",
+      "phase": 9,
+      "use_case": "UC6",
+      "type": "feat",
+      "status": "todo",
+      "depends_on": [],
+      "acceptance_criteria": ["AC6.2"],
+      "issue": null,
+      "branch": null,
+      "pr": null,
+      "review_rounds": 0
     }
   ]
 }
