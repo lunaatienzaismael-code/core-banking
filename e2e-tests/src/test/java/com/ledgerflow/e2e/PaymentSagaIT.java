@@ -60,4 +60,20 @@ class PaymentSagaIT {
         assertThat(api.balance(debtor)).isEqualTo(10_000);
         assertThat(api.balance(creditor)).isZero();
     }
+
+    @Test
+    @DisplayName("B1 a payment above the risk amount limit is rejected before any funds are reserved and no money moves")
+    void paymentAboveTheRiskLimitIsRejectedAndMovesNothing() {
+        var debtor = api.openCustomerAccount(EUR);
+        var creditor = api.openCustomerAccount(EUR);
+        // Funded well above the amount, so only the risk rule can be what rejects it (limit: 1 000 000 minor units).
+        api.deposit(debtor, 2_000_000, EUR);
+
+        var payment = api.awaitSettled(api.initiatePayment(debtor, creditor, 1_000_001, EUR));
+
+        assertThat(payment.read("$.status", String.class)).isEqualTo("REJECTED");
+        assertThat(payment.read("$.reason", String.class)).contains("exceeds the limit");
+        assertThat(api.balance(debtor)).isEqualTo(2_000_000);
+        assertThat(api.balance(creditor)).isZero();
+    }
 }
