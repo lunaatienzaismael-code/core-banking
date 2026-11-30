@@ -587,7 +587,7 @@
       "acceptance_criteria": ["AC6.2"],
       "issue": 105,
       "branch": "feat/T-041-stuck-payments-report",
-      "pr": null,
+      "pr": 107,
       "review_rounds": 2
     }
   ]
