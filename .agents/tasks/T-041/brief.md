@@ -1,7 +1,7 @@
 # T-041 — Report stuck payments
 
 - Use case: UC6 (`docs/spec.md`) · Phase: 9 · Type: feat
-- Issue: pending (created by the first run after the plan PR merges) · Branch: `feat/T-041-stuck-payments-report`
+- Issue: #105 · Branch: `feat/T-041-stuck-payments-report`
 - Depends on: none
 
 ## Goal
