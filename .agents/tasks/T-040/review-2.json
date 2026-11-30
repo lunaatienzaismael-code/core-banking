@@ -1,0 +1,18 @@
+{
+  "task_id": "T-040",
+  "round": 2,
+  "base": "cdc0442c154510a7b005c1dd7885679786920de7",
+  "head": "9bb0416e183444f42bc87c316c1962693ac49b89",
+  "test_run": {"commit": "572a3c84c5acce51f7282d2ecc26e4eaabadc9f0", "status": "pass", "dirty": false},
+  "ci_e2e": "pending",
+  "verdict": "approve",
+  "summary": "Round 1 majors are fixed. ReconcileLedgerServiceTest asserts the WARN (level, currency, amount) and no WARN when balanced. LedgerReconciliationJobTest proves the job bean is present by default and absent with enabled=false. The IT cleanup moved to @AfterEach. HEAD differs from the tested commit 572a3c8 only by a .agents-only commit (9bb0416), and the source tree is clean. The Autonomy gate check failure on HEAD is outside code review.",
+  "acceptance_criteria": [
+    {"id": "AC6.1", "status": "met", "evidence": "ReconciliationIT#ledgerSumsToZeroPerCurrency posts transfers in EUR/USD/GBP through the fixture and asserts balanced. The adapter sums postings per currency in SQL.", "test": "ReconciliationIT#ledgerSumsToZeroPerCurrency", "file": "ledger-service/src/main/java/com/ledgerflow/ledger/adapter/out/persistence/PostingTotalsAdapter.java", "line": 12},
+    {"id": "B1", "status": "met", "evidence": "ReconciliationIT#reportsCurrencyWithImbalance inserts a lone posting by SQL and asserts Money 700 XTS. ReconcileLedgerServiceTest#warnsForEachImbalancedCurrency asserts a WARN with currency and amount, and #doesNotWarnWhenBalanced asserts none.", "test": "ReconciliationIT#reportsCurrencyWithImbalance", "file": "ledger-service/src/main/java/com/ledgerflow/ledger/application/service/ReconcileLedgerService.java", "line": 36},
+    {"id": "B2", "status": "met", "evidence": "application.yml defines ledger.reconciliation.cron and .enabled. LedgerReconciliationJobTest#jobExistsByDefault and #jobIsAbsentWhenDisabledByProperty prove the conditional bean.", "test": "LedgerReconciliationJobTest#jobIsAbsentWhenDisabledByProperty", "file": "ledger-service/src/main/java/com/ledgerflow/ledger/adapter/in/scheduling/LedgerReconciliationJob.java", "line": 11}
+  ],
+  "findings": [
+    {"severity": "nit", "category": "money", "defect_type": "money-edge-wrong-layer", "file": "ledger-service/src/main/java/com/ledgerflow/ledger/adapter/out/persistence/PostingTotalsAdapter.java", "line": 21, "description": "getLong on a numeric SUM throws if the total exceeds the long range. This is unlikely and fails loudly, but it is undocumented. Carried over from round 1; optional.", "suggestion": "Document it in the ADR or the class Javadoc."}
+  ]
+}
