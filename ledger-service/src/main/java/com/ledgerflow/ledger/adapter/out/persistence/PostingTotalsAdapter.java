@@ -10,7 +10,8 @@ import org.springframework.stereotype.Component;
 @Component
 class PostingTotalsAdapter implements PostingTotals {
 
-    private static final String TOTALS_SQL = "select currency, sum(amount) as total from postings group by currency order by currency";
+    private static final String TOTALS_SQL =
+            "select currency, sum(amount) as total from postings group by currency order by currency";
 
     private final JdbcClient jdbc;
 
