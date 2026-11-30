@@ -52,6 +52,13 @@ ledgerflow:
     # Any constant unique among the services sharing a database server; "LEDG" in ASCII.
     lock-key: 1279608135
 
+# End-of-day ledger reconciliation (ADR 0015): report-only, never repairs.
+ledger:
+  reconciliation:
+    enabled: true
+    # Spring cron (second first), server time zone: every day at 23:30.
+    cron: "0 30 23 * * *"
+
 management:
   endpoints:
     web:
