@@ -30,6 +30,7 @@ class ReconciliationIT {
     private JdbcTemplate jdbc;
 
     private LedgerFixture ledger;
+    private UUID oddTransaction;
 
     @BeforeEach
     void setUp() {
@@ -39,6 +40,10 @@ class ReconciliationIT {
     @AfterEach
     void removeOddPostings() {
         jdbc.update("delete from postings where currency = ?", ODD);
+        if (oddTransaction != null) {
+            jdbc.update("delete from transactions where id = ?", oddTransaction);
+            oddTransaction = null;
+        }
         jdbc.update("delete from accounts where currency = ?", ODD);
     }
 
@@ -60,6 +65,7 @@ class ReconciliationIT {
         transferIn("EUR", 1_000);
         var account = ledger.account(ODD, "ASSET");
         var transaction = UUID.randomUUID();
+        oddTransaction = transaction;
         jdbc.update("insert into transactions (id, occurred_at) values (?, now())", transaction);
         // Bypasses the domain: a single posting, so ODD sums to 700 instead of zero.
         jdbc.update(
@@ -73,8 +79,6 @@ class ReconciliationIT {
 
         assertThat(result.balanced()).isFalse();
         assertThat(result.imbalances()).containsExactly(Money.of(700, ODD));
-        jdbc.update("delete from postings where transaction_id = ?", transaction);
-        jdbc.update("delete from transactions where id = ?", transaction);
     }
 
     private void transferIn(String currency, long amount) {
