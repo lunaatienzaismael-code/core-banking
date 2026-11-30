@@ -1,11 +1,17 @@
 package com.ledgerflow.payment.adapter.out.persistence;
 
 import com.ledgerflow.payment.application.port.out.PaymentRepository;
+import com.ledgerflow.payment.application.port.out.StuckPaymentsQuery;
 import com.ledgerflow.payment.domain.IdempotencyKey;
 import com.ledgerflow.payment.domain.Payment;
 import com.ledgerflow.payment.domain.PaymentId;
 import com.ledgerflow.payment.domain.PaymentNotFoundException;
+import com.ledgerflow.payment.domain.PaymentStatus;
 import com.ledgerflow.payment.domain.RequestFingerprint;
+import java.time.Instant;
+import java.time.ZoneOffset;
+import java.util.Arrays;
+import java.util.List;
 import java.util.Optional;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Component;
@@ -15,7 +21,7 @@ import org.springframework.stereotype.Component;
  * concurrency (ADR 0010); reads them back through JPA.
  */
 @Component
-class PaymentPersistenceAdapter implements PaymentRepository {
+class PaymentPersistenceAdapter implements PaymentRepository, StuckPaymentsQuery {
 
     private static final String INSERT_IF_ABSENT_SQL = """
             insert into payments (id, debtor_account_id, creditor_account_id, amount, currency, status, reason,
@@ -64,5 +70,18 @@ class PaymentPersistenceAdapter implements PaymentRepository {
         // The entity read earlier in this transaction, with the version it had then; JPA checks it on flush.
         var row = jpa.findById(payment.id().value()).orElseThrow(() -> new PaymentNotFoundException(payment.id()));
         row.changeStatus(payment.status().name(), payment.reason().orElse(null));
+    }
+
+    @Override
+    public List<Payment> nonTerminalInitiatedBefore(Instant cutoff) {
+        var nonTerminal = Arrays.stream(PaymentStatus.values())
+                .filter(status -> !status.isTerminal())
+                .map(Enum::name)
+                .toList();
+        return jpa
+                .findByStatusInAndInitiatedAtBeforeOrderByInitiatedAtAsc(nonTerminal, cutoff.atOffset(ZoneOffset.UTC))
+                .stream()
+                .map(PaymentPersistenceMapper::toDomain)
+                .toList();
     }
 }
