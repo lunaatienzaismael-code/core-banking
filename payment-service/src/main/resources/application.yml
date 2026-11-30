@@ -59,6 +59,15 @@ ledgerflow:
     # Any constant unique among the services sharing a database server; "PAYM" in ASCII.
     lock-key: 1346459981
 
+# Stuck-payment report (ADR 0015): report-only, never fails or retries a payment.
+payment:
+  reconciliation:
+    enabled: true
+    # Non-terminal payments older than this are reported.
+    stuck-after: 1h
+    # Spring cron (second first), server time zone: every day at 23:45.
+    cron: "0 45 23 * * *"
+
 management:
   endpoints:
     web:
