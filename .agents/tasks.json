@@ -568,7 +568,7 @@
       "phase": 9,
       "use_case": "UC6",
       "type": "feat",
-      "status": "in_review",
+      "status": "done",
       "depends_on": [],
       "acceptance_criteria": ["AC6.1"],
       "issue": 104,
@@ -582,13 +582,13 @@
       "phase": 9,
       "use_case": "UC6",
       "type": "feat",
-      "status": "todo",
+      "status": "in_review",
       "depends_on": [],
       "acceptance_criteria": ["AC6.2"],
       "issue": 105,
-      "branch": null,
+      "branch": "feat/T-041-stuck-payments-report",
       "pr": null,
-      "review_rounds": 0
+      "review_rounds": 2
     }
   ]
 }
