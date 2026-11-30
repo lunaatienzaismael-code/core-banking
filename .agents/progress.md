@@ -178,3 +178,5 @@ Append-only. One line per event: `YYYY-MM-DD · <task|phase> · <event> · <deta
 2026-11-29 · T-039 · done · PR #101 merged
 2026-11-29 · phase 8 · closed · notification-service descoped (decision 0013)
 2026-11-29 · phase 9 · planned · UC6 → T-040..T-041
+2026-11-30 · T-040 · started · branch feat/T-040-ledger-zero-sum-check
+2026-11-30 · T-040 · blocked · build environment cannot resolve maven-failsafe-plugin 3.5.6 (central 404); code unverified

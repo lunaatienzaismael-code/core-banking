@@ -568,11 +568,11 @@
       "phase": 9,
       "use_case": "UC6",
       "type": "feat",
-      "status": "todo",
+      "status": "in_progress",
       "depends_on": [],
       "acceptance_criteria": ["AC6.1"],
-      "issue": null,
-      "branch": null,
+      "issue": 104,
+      "branch": "feat/T-040-ledger-zero-sum-check",
       "pr": null,
       "review_rounds": 0
     },
@@ -585,7 +585,7 @@
       "status": "todo",
       "depends_on": [],
       "acceptance_criteria": ["AC6.2"],
-      "issue": null,
+      "issue": 105,
       "branch": null,
       "pr": null,
       "review_rounds": 0

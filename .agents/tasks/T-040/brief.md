@@ -1,7 +1,7 @@
 # T-040 — Ledger sums to zero per currency
 
 - Use case: UC6 (`docs/spec.md`) · Phase: 9 · Type: feat
-- Issue: pending (created by the first run after the plan PR merges) · Branch: `feat/T-040-ledger-zero-sum-check`
+- Issue: #104 · Branch: `feat/T-040-ledger-zero-sum-check`
 - Depends on: none
 
 ## Goal
