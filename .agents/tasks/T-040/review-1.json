@@ -1,0 +1,21 @@
+{
+  "task_id": "T-040",
+  "round": 1,
+  "base": "cdc0442c154510a7b005c1dd7885679786920de7",
+  "head": "01582d111253c69e3d5eab9c4bc06785beb7854e",
+  "test_run": {"commit": "01582d111253c69e3d5eab9c4bc06785beb7854e", "status": "pass", "dirty": false},
+  "ci_e2e": "absent",
+  "verdict": "request_changes",
+  "summary": "Design is sound (SQL SUM per currency, read-only transaction, long minor units, conditional job). But B1 requires a WARN log and no test asserts it, and B2 (cron configurable, job disabled by property) has no test. Both criteria lack proof.",
+  "acceptance_criteria": [
+    {"id": "AC6.1", "status": "met", "evidence": "ReconciliationIT#ledgerSumsToZeroPerCurrency posts transfers in EUR/USD/GBP through the fixture and asserts balanced.", "test": "ReconciliationIT#ledgerSumsToZeroPerCurrency", "file": "ledger-service/src/main/java/com/ledgerflow/ledger/adapter/out/persistence/PostingTotalsAdapter.java", "line": 12},
+    {"id": "B1", "status": "partial", "evidence": "ReconciliationIT#reportsCurrencyWithImbalance inserts a lone posting by SQL and asserts the currency and 700 minor units. The WARN log (ReconcileLedgerService.java:report) is asserted by no test.", "test": "ReconciliationIT#reportsCurrencyWithImbalance", "file": "ledger-service/src/main/java/com/ledgerflow/ledger/application/service/ReconcileLedgerService.java", "line": 36},
+    {"id": "B2", "status": "not_met", "evidence": "application.yml defines ledger.reconciliation.cron and .enabled, and the job uses @ConditionalOnProperty, but no test shows the job bean is absent when disabled or present when enabled. The IT only sets the property.", "test": null, "file": "ledger-service/src/main/java/com/ledgerflow/ledger/adapter/in/scheduling/LedgerReconciliationJob.java", "line": 11}
+  ],
+  "findings": [
+    {"severity": "major", "category": "acceptance", "defect_type": "untested-enumerated-case", "file": "ledger-service/src/main/java/com/ledgerflow/ledger/application/service/ReconcileLedgerService.java", "line": 36, "description": "B1 says a WARN log is written for an imbalance. No test captures the log, so removing report() would not fail any test.", "suggestion": "Add a unit test with a log appender (ListAppender) asserting a WARN with currency and amount, and no WARN when balanced.", "rule": "B1"},
+    {"severity": "major", "category": "acceptance", "defect_type": "untested-enumerated-case", "file": "ledger-service/src/main/java/com/ledgerflow/ledger/adapter/in/scheduling/LedgerReconciliationJob.java", "line": 11, "description": "B2 (cron configurable, job disabled by property) is unproven. Nothing checks that the job bean disappears with enabled=false or that it is created by default.", "suggestion": "Add an ApplicationContextRunner test for the conditional bean, and optionally a test that the cron placeholder resolves.", "rule": "B2"},
+    {"severity": "minor", "category": "testing", "defect_type": "weak-assertion", "file": "ledger-service/src/test/java/com/ledgerflow/ledger/ReconciliationIT.java", "line": 61, "description": "Cleanup of the hand-inserted posting and transaction runs after the assertions inside the test body. If an assertion fails, the XTS transaction row stays and can break later tests. The @AfterEach deletes the postings but not the transaction.", "suggestion": "Move the transaction and posting deletes into @AfterEach."},
+    {"severity": "nit", "category": "money", "defect_type": "money-edge-wrong-layer", "file": "ledger-service/src/main/java/com/ledgerflow/ledger/adapter/out/persistence/PostingTotalsAdapter.java", "line": 21, "description": "getLong on a numeric SUM throws if the total exceeds long range. This is unlikely and fails loudly, but it is untested and undocumented.", "suggestion": "Document it, or add a note in the ADR."}
+  ]
+}
