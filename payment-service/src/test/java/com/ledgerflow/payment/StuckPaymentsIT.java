@@ -75,14 +75,20 @@ class StuckPaymentsIT {
         jdbc.update(
                 "insert into payments (id, debtor_account_id, creditor_account_id, amount, currency, status, reason,"
                         + " initiated_at, idempotency_key, request_hash, version)"
-                        + " values (?, ?, ?, 100, 'XTS', ?, null, ?, ?, ?, 0)",
+                        + " values (?, ?, ?, 100, 'XTS', ?, ?, ?, ?, ?, 0)",
                 id,
                 UUID.randomUUID(),
                 UUID.randomUUID(),
                 status,
+                reasonFor(status),
                 OffsetDateTime.now().minus(age),
                 UUID.randomUUID().toString(),
                 "a".repeat(64));
         return id;
+    }
+
+    /** The schema requires a reason exactly for the statuses that carry one. */
+    private static String reasonFor(String status) {
+        return status.equals("REJECTED") || status.equals("FAILED") ? "test" : null;
     }
 }
