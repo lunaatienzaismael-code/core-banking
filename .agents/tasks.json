@@ -568,13 +568,13 @@
       "phase": 9,
       "use_case": "UC6",
       "type": "feat",
-      "status": "in_progress",
+      "status": "in_review",
       "depends_on": [],
       "acceptance_criteria": ["AC6.1"],
       "issue": 104,
       "branch": "feat/T-040-ledger-zero-sum-check",
-      "pr": null,
-      "review_rounds": 1
+      "pr": 106,
+      "review_rounds": 2
     },
     {
       "id": "T-041",
