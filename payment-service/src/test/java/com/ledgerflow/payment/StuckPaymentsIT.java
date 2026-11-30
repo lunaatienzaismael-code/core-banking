@@ -3,6 +3,7 @@ package com.ledgerflow.payment;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.ledgerflow.payment.application.port.in.FindStuckPaymentsUseCase;
+import com.ledgerflow.payment.application.port.out.StuckPaymentsQuery;
 import java.time.Duration;
 import java.time.OffsetDateTime;
 import java.util.UUID;
@@ -25,6 +26,9 @@ class StuckPaymentsIT {
 
     @Autowired
     private FindStuckPaymentsUseCase stuckPayments;
+
+    @Autowired
+    private StuckPaymentsQuery query;
 
     @Autowired
     private JdbcTemplate jdbc;
@@ -65,12 +69,28 @@ class StuckPaymentsIT {
                 .isEmpty();
     }
 
+    @Test
+    @DisplayName("AC6.2 a payment initiated exactly at the cutoff is not stuck, one microsecond earlier is")
+    void paymentExactlyAtTheCutoffIsNotStuck() {
+        var initiatedAt = OffsetDateTime.parse("2026-01-15T09:30:00.123456Z");
+        var id = insertAt("INITIATED", initiatedAt);
+
+        assertThat(query.nonTerminalInitiatedBefore(initiatedAt.toInstant()))
+                .noneMatch(p -> p.id().value().equals(id));
+        assertThat(query.nonTerminalInitiatedBefore(initiatedAt.toInstant().plusNanos(1_000)))
+                .anyMatch(p -> p.id().value().equals(id));
+    }
+
     private boolean ours(UUID id) {
         return Boolean.TRUE.equals(jdbc.queryForObject(
                 "select exists (select 1 from payments where id = ? and currency = 'XTS')", Boolean.class, id));
     }
 
     private UUID insert(String status, Duration age) {
+        return insertAt(status, OffsetDateTime.now().minus(age));
+    }
+
+    private UUID insertAt(String status, OffsetDateTime initiatedAt) {
         var id = UUID.randomUUID();
         jdbc.update(
                 "insert into payments (id, debtor_account_id, creditor_account_id, amount, currency, status, reason,"
@@ -81,7 +101,7 @@ class StuckPaymentsIT {
                 UUID.randomUUID(),
                 status,
                 reasonFor(status),
-                OffsetDateTime.now().minus(age),
+                initiatedAt,
                 UUID.randomUUID().toString(),
                 "a".repeat(64));
         return id;
