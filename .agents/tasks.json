@@ -574,7 +574,7 @@
       "issue": 104,
       "branch": "feat/T-040-ledger-zero-sum-check",
       "pr": null,
-      "review_rounds": 0
+      "review_rounds": 1
     },
     {
       "id": "T-041",
