@@ -6,6 +6,10 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import ch.qos.logback.classic.Level;
+import ch.qos.logback.classic.Logger;
+import ch.qos.logback.classic.spi.ILoggingEvent;
+import ch.qos.logback.core.read.ListAppender;
 import com.ledgerflow.payment.application.port.in.StuckPayment;
 import com.ledgerflow.payment.application.port.out.StuckPaymentsQuery;
 import com.ledgerflow.payment.domain.AccountId;
@@ -17,8 +21,11 @@ import java.time.Instant;
 import java.time.ZoneOffset;
 import java.util.List;
 import java.util.UUID;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.slf4j.LoggerFactory;
 
 /** UC6 AC6.2 and B1. The age boundary is tested with a fixed clock, never by sleeping. */
 class FindStuckPaymentsServiceTest {
@@ -29,6 +36,45 @@ class FindStuckPaymentsServiceTest {
     private final StuckPaymentsQuery query = mock(StuckPaymentsQuery.class);
     private final FindStuckPaymentsService service =
             new FindStuckPaymentsService(query, Clock.fixed(NOW, ZoneOffset.UTC));
+
+    private final ListAppender<ILoggingEvent> logs = new ListAppender<>();
+    private final Logger serviceLog = (Logger) LoggerFactory.getLogger(FindStuckPaymentsService.class);
+
+    @BeforeEach
+    void captureLogs() {
+        logs.start();
+        serviceLog.addAppender(logs);
+    }
+
+    @AfterEach
+    void releaseLogs() {
+        serviceLog.detachAppender(logs);
+    }
+
+    @Test
+    @DisplayName("B1 a run that finds stuck payments logs a WARN with the count and one per payment")
+    void runWithStuckPaymentsLogsWarnings() {
+        var payment = payment(NOW.minus(Duration.ofMinutes(90)));
+        when(query.nonTerminalInitiatedBefore(any())).thenReturn(List.of(payment));
+
+        service.findStuckPayments(THRESHOLD);
+
+        assertThat(logs.list)
+                .hasSize(2)
+                .allSatisfy(e -> assertThat(e.getLevel()).isEqualTo(Level.WARN));
+        assertThat(logs.list.get(0).getFormattedMessage()).contains("count=1");
+        assertThat(logs.list.get(1).getFormattedMessage()).contains(payment.id().toString(), "INITIATED", "PT1H30M");
+    }
+
+    @Test
+    @DisplayName("B1 a run that finds nothing logs nothing")
+    void runWithoutStuckPaymentsLogsNothing() {
+        when(query.nonTerminalInitiatedBefore(any())).thenReturn(List.of());
+
+        service.findStuckPayments(THRESHOLD);
+
+        assertThat(logs.list).isEmpty();
+    }
 
     @Test
     @DisplayName(

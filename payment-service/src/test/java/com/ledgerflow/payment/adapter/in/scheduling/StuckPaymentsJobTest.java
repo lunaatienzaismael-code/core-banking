@@ -2,8 +2,10 @@ package com.ledgerflow.payment.adapter.in.scheduling;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
 
 import com.ledgerflow.payment.application.port.in.FindStuckPaymentsUseCase;
+import java.time.Duration;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.convert.ApplicationConversionService;
 import org.springframework.boot.test.context.runner.ApplicationContextRunner;
@@ -21,6 +23,15 @@ class StuckPaymentsJobTest {
     @Test
     void jobExistsByDefault() {
         runner.run(context -> assertThat(context).hasSingleBean(StuckPaymentsJob.class));
+    }
+
+    @Test
+    void runChecksWithTheConfiguredThreshold() {
+        runner.run(context -> {
+            context.getBean(StuckPaymentsJob.class).run();
+
+            verify(context.getBean(FindStuckPaymentsUseCase.class)).findStuckPayments(Duration.ofHours(2));
+        });
     }
 
     @Test
