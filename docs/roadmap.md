@@ -75,10 +75,15 @@ starts.
     descoped from this phase: the spec has no use case for it. Optional and
     unscheduled; see decision 0013.
 
-- [ ] **Phase 9 — Operations and resilience (UC6)**: OpenTelemetry with context
-      propagated over Kafka headers, business metrics + versioned Grafana
-      dashboard, reconciliation job, chaos test (kill the ledger mid-saga), k6
-      load test with results in the README. Tag `v0.6.0`.
+- [x] **Phase 9 — Operations and resilience (UC6)**: end-of-day controls on
+      the ledger and the payment flow. Tag `v0.6.0`.
+  - [x] ADR 0015 end-of-day reconciliation; ledger zero-sum per currency and
+        stuck-payment report, each a scheduled job (T-040, T-041)
+  - OpenTelemetry with context over Kafka headers, business metrics + Grafana
+    dashboard, the chaos test and the k6 load test are descoped from this
+    phase: the spec has no use case for them. They stay optional and
+    unscheduled; each needs a use case with ACs before it is built. Metrics
+    would build on the ADR 0015 report events. See decision 0017.
 
 - [ ] **Phase 10 — Showcase**: final README (problem, architecture diagram,
       payment sequence diagram, decisions linked to ADRs, one-command start, demo
