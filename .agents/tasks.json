@@ -582,7 +582,7 @@
       "phase": 9,
       "use_case": "UC6",
       "type": "feat",
-      "status": "in_review",
+      "status": "done",
       "depends_on": [],
       "acceptance_criteria": ["AC6.2"],
       "issue": 105,

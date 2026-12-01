@@ -189,3 +189,4 @@ Append-only. One line per event: `YYYY-MM-DD · <task|phase> · <event> · <deta
 2026-11-30 · T-041 · review-1 · request_changes (0 blockers, 1 major, 2 minors) · fixed in 6733b1c
 2026-11-30 · T-041 · review-2 · approve (0/0/0)
 2026-11-30 · T-041 · in_review · PR #107
+2026-12-01 · T-041 · done · PR #107 merged
