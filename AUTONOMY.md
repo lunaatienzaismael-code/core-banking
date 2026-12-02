@@ -145,6 +145,11 @@ The agent stops the run when:
 - the data involved might be real (only fictitious IBANs, names and amounts
   are allowed);
 - the `staff-engineer` escalates a decision;
+- the harness denies a push or another command the flow needs (reason
+  `push-denied`, quoting the command). This is not a staff-engineer
+  question: no record overrides the session's permissions, and the agent
+  never works around a denial (other remote, tool, branch name or API
+  upload of the tree);
 - the phase ends.
 
 **How it stops:** a comment on the task's issue with the reason, the label
