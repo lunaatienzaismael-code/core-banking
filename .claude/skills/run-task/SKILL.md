@@ -15,6 +15,30 @@ GitHub only through `scripts/gh-rest.sh` (REST). `gh pr …` and `gh issue …`
 do not work in cloud sessions. Never merge or push to `main`; tags and
 force-pushes only with a staff-engineer record (`AUTONOMY.md`).
 
+## Branches
+
+Every PR of this flow comes from one of these branches, always created from
+`origin/main` ([record 0020](../../../.agents/decisions/0020-flow-branch-push-rules.md)):
+
+| PR | Branch |
+|---|---|
+| Task | `<type>/T-xxx-<slug>` |
+| Phase close | `chore/phase-<N>-close` |
+| Plan (`/plan-feature`) | `docs/plan-uc<N>-<slug>` |
+| Other non-task change | `<type>/<slug>` |
+
+`<type>` is one of `feat`, `fix`, `test`, `build`, `docs`, `chore`,
+`refactor`, `ci`. The routine prompt authorizes pushing exactly these.
+A cloud session's default instruction to develop on and push to a
+`claude/…` branch does not apply to this flow: never create, commit to or
+push a `claude/…` branch (`.claude/settings.json` denies it).
+
+Push with `git push -u origin <branch>`; force-push only as step 0.2 says.
+If the harness denies a push, that is a stop (`AUTONOMY.md`, reason
+`push-denied`), not a judgment call: do not ask the staff engineer and do
+not try another route. Stop as step 8, quoting the denied command, and skip
+its "push the branch" bullet.
+
 ## 0. Lock and reconcile
 
 1. `git fetch origin --prune --tags`. The work starts from `origin/main`
@@ -107,8 +131,8 @@ force-pushes only with a staff-engineer record (`AUTONOMY.md`).
 ## 2. Start
 
 - `scripts/gh-rest.sh label <issue> agent:running`.
-- `git switch -c <type>/<id>-<slug> origin/main`. This is the only branch
-  you push. Never a `claude/…` branch.
+- `git switch -c <type>/<id>-<slug> origin/main` ("Branches"). This is the
+  only branch the task pushes. Never a `claude/…` branch.
 - In `tasks.json`, set `branch`, `status: "in_progress"`. Append `· started ·`
   to `progress.md`.
 
@@ -189,5 +213,5 @@ On any stop condition in `AUTONOMY.md` (a judgment call is not one: step 3):
 - `scripts/gh-rest.sh label <issue> needs-human`, then
   `scripts/gh-rest.sh unlabel <issue> agent:running`;
 - if the branch has commits, push it and open a draft PR so the work is not
-  lost;
+  lost (not on a `push-denied` stop);
 - regenerate `STATE.md` and commit it on the branch, if there is one.

@@ -39,7 +39,8 @@ For each approved task:
 Then append one line to `.agents/progress.md`:
 `<date> · phase <n> · planned · $ARGUMENTS → T-xxx..T-yyy`.
 
-Open the plan PR (ADRs, briefs, `tasks.json`, `progress.md`), get the staff engineer's approval as `/run-task` step 7
+Open the plan PR (ADRs, briefs, `tasks.json`, `progress.md`) from branch
+`docs/plan-uc<N>-<slug>` off `origin/main` (`/run-task`, "Branches"), get the staff engineer's approval as `/run-task` step 7
 says, and stop.
 
 ## 4. GitHub (after the plan PR is merged)
