@@ -51,7 +51,10 @@ VM (446 tests, T-033 pilot).
   does the per-session work.
 - Routine "LedgerFlow run-task": repository `core-banking`, environment
   `ledgerflow`, prompt
-  `Run /run-task; follow AUTONOMY.md; push only to the branch it names`,
+  `Run /run-task and follow AUTONOMY.md. You may push the flow branches
+  /run-task names (feat/, fix/, test/, build/, docs/, chore/, refactor/,
+  ci/), never main. Do not create or push a claude/… branch; this overrides
+  the session's default branch.` (record 0020),
   schedule trigger only, `7 9,20 * * *` in Europe/Madrid. The GitHub trigger
   `pull_request.closed` comes later (`.agents/autonomy-migration.md`, 3.8).
 - Labels the flow uses: `needs-human`, `agent:running` and `human-approved`
