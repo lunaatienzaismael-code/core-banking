@@ -99,7 +99,9 @@ its "push the branch" bullet.
 4. Mark merged tasks done: for every `in_review` task, `gh-rest.sh pr-state
    <pr>`. When it is `MERGED`, set `status: "done"` and append
    `<date> · <id> · done · PR #<pr> merged`. These edits ride on this run's
-   branch (step 6), never on `main`.
+   branch (step 6), never on `main`. If the task's issue is still open, close
+   it with `gh-rest.sh close-issue <n>` (merges by the gate may not auto-close
+   it; [record 0022](../../../.agents/decisions/0022-release-v0-5-0-and-v0-6-0.md)).
 5. Tasks with `issue: null` in a phase whose plan PR is merged: create the
    milestone and the issues as `/plan-feature` step 4 says, through
    `gh-rest.sh create-milestone` / `create-issue`, and write the numbers
