@@ -13,6 +13,7 @@
 #   scripts/gh-rest.sh comment <issue-or-pr> --body-file <file>
 #   scripts/gh-rest.sh label <issue-or-pr> <label>...
 #   scripts/gh-rest.sh unlabel <issue-or-pr> <label>
+#   scripts/gh-rest.sh close-issue <n> [--comment-file <file>]
 #   scripts/gh-rest.sh create-milestone <title>
 #   scripts/gh-rest.sh close-milestone <n>
 #   scripts/gh-rest.sh create-issue --title <title> --body-file <file> [--milestone <n>]
@@ -28,6 +29,7 @@
 #   label/unlabel {"number","labels":[…]}
 #   create-*     {"number","url"}  (milestone: url is null)
 #   close-milestone {"number","state"}
+#   close-issue  {"number","state"}
 # Exit code: 0 on success, 2 on GitHub or usage errors, 3 when refused.
 #
 # Refused on purpose (exit 3): adding or removing the label `human-approved`
@@ -120,6 +122,14 @@ case "$cmd" in
   close-milestone)
     [[ $# -eq 1 ]] || die "usage: close-milestone <n>"
     api -X PATCH "repos/{owner}/{repo}/milestones/$1" -f state=closed --jq '{number, state}'
+    ;;
+  close-issue)
+    n="${1:-}"; [[ -n "$n" ]] || die "usage: close-issue <n> [--comment-file <file>]"; shift
+    if [[ $# -gt 0 ]]; then
+      [[ $# -eq 2 && "$1" == --comment-file && -f "$2" ]] || die "usage: close-issue <n> [--comment-file <file>]"
+      api -X POST "repos/{owner}/{repo}/issues/$n/comments" -F body=@"$2" > /dev/null
+    fi
+    api -X PATCH "repos/{owner}/{repo}/issues/$n" -f state=closed -f state_reason=completed --jq '{number, state}'
     ;;
   create-issue)
     title="" body="" milestone=""
