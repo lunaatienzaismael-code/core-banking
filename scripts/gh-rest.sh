@@ -8,6 +8,7 @@
 #   scripts/gh-rest.sh list-prs [open|closed|all]
 #   scripts/gh-rest.sh pr-state <pr>
 #   scripts/gh-rest.sh checks <sha>
+#   scripts/gh-rest.sh gate-runs <sha>
 #   scripts/gh-rest.sh list-issues [open|closed|all] [label]
 #   scripts/gh-rest.sh open-pr --head <branch> --title <title> --body-file <file> [--draft] [--milestone <n>]
 #   scripts/gh-rest.sh comment <issue-or-pr> --body-file <file>
@@ -23,6 +24,10 @@
 #   list-prs     [{"number","title","state":"OPEN|CLOSED|MERGED","draft","head","head_sha","labels":[…]}]
 #   pr-state     {"number","title","state","draft","head","head_sha","labels","body"}
 #   checks       [{"name","status","conclusion"}]          # check runs of the commit
+#   gate-runs    [{"id","event","status","conclusion","created_at"}]  # Autonomy gate
+#                workflow runs of the commit, newest first. A run that ends in
+#                startup_failure creates no check run, so `checks` cannot see it
+#                (record 0024).
 #   list-issues  [{"number","title","state":"OPEN|CLOSED","body","milestone","labels":[…]}]
 #   open-pr      {"number","url"}
 #   comment      {"id","url"}
@@ -69,6 +74,11 @@ case "$cmd" in
     [[ $# -eq 1 ]] || die "usage: checks <sha>"
     api --paginate "repos/{owner}/{repo}/commits/$1/check-runs?per_page=100" \
       --jq '.check_runs[] | {name, status, conclusion}' | array
+    ;;
+  gate-runs)
+    [[ $# -eq 1 ]] || die "usage: gate-runs <sha>"
+    api --paginate "repos/{owner}/{repo}/actions/workflows/autonomy-gate.yml/runs?head_sha=$1&per_page=100" \
+      --jq '.workflow_runs[] | {id, event, status, conclusion, created_at}' | array
     ;;
   list-issues)
     state="${1:-open}"; query="state=$state&per_page=100"
