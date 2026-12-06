@@ -1,4 +1,4 @@
-# 0023 — Approve PR #111: force-with-lease allows for flow branches
+# 0027 — Approve PR #111: force-with-lease allows for flow branches
 
 - Date: 2026-12-06
 - Trigger: approve-pr
@@ -10,21 +10,21 @@
 
 ## Question
 
-Does PR #111 (head `34a7baf`) apply record 0022 as decided, with green or
+Does PR #111 (head `34a7baf`) apply record 0026 as decided, with green or
 pending checks and no unrecorded weakening of a guard, so it can merge?
 
 ## Options
 
 | Option | Pros | Cons | Reversibility |
 |---|---|---|---|
-| Approve | The diff is exactly the record-0022 scope; completes records 0008/0020; checks pending, none red | Widens forced-push permission on flow branches (already decided in 0020/0022) | High: one-commit revert |
+| Approve | The diff is exactly the record-0026 scope; completes records 0008/0020; checks pending, none red | Widens forced-push permission on flow branches (already decided in 0020/0026) | High: one-commit revert |
 | Reject | None found on the merits | Blocks a decided, correctly applied change | High |
 
 ## How banks and production ledgers do it
 
 Change control verifies that what is deployed equals what was approved, line
 for line, and keeps protected targets enforced server-side. Here the approved
-scope (record 0022) is compared to the diff; `main` remains protected by GitHub
+scope (record 0026) is compared to the diff; `main` remains protected by GitHub
 branch protection (no force pushes, PR only, linear history), so the client-side
 allow list is a convenience layer, not the barrier. A forced push with a lease
 and an explicit expected SHA is a compare-and-swap, the same optimistic
@@ -34,7 +34,7 @@ concurrency control a ledger uses against lost updates.
 
 Approve. Findings against `git diff origin/main...34a7baf`:
 
-- Two commits: `849e84e` adds record 0022 (bookkeeping), `34a7baf` adds to
+- Two commits: `849e84e` adds record 0026 (bookkeeping), `34a7baf` adds to
   `permissions.allow` in `.claude/settings.json` exactly the eight lines
   `Bash(git push --force-with-lease=<type>/*)` for feat, fix, test, build,
   docs, chore, refactor, ci. No other line of the file changes; the file is
@@ -50,10 +50,10 @@ Approve. Findings against `git diff origin/main...34a7baf`:
 - Authorship: the caller reports the owner made the settings edit by hand after
   the session classifier denied the agent's own edit of its permissions. That
   is the correct handling of a self-widening permission change; the content is
-  what this review judges, and it matches 0022 exactly. The approval does not
-  rest on the reported owner confirmation (record 0022 already authorized the
+  what this review judges, and it matches 0026 exactly. The approval does not
+  rest on the reported owner confirmation (record 0026 already authorized the
   change on its merits).
-- Known residual, accepted in 0022 and unchanged here: the allow globs are
+- Known residual, accepted in 0026 and unchanged here: the allow globs are
   broad (`*` after the type prefix), and a fully qualified `refs/heads/main`
   destination is not matched by the local denies; the same holds for the
   existing `-u origin <type>/*` allows. GitHub branch protection on `main` is
