@@ -150,6 +150,13 @@ The agent stops the run when:
   question: no record overrides the session's permissions, and the agent
   never works around a denial (other remote, tool, branch name or API
   upload of the tree);
+- the Autonomy gate did not start on an open flow PR: its newest run on the
+  head is `startup_failure` (`scripts/gh-rest.sh gate-runs`; reason
+  `gate-startup-failure`, quoting the PR and run id). Like `push-denied`, it
+  is not a staff-engineer question: the fix is a repository setting only the
+  owner can change (`docs/development.md`, record 0024), and the agent never
+  works around it (no re-trigger loops, no merge outside the gate, no
+  settings API call);
 - the phase ends.
 
 **How it stops:** a comment on the task's issue with the reason, the label
