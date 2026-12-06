@@ -86,5 +86,7 @@ starts.
     would build on the ADR 0015 report events. See decision 0017.
 
 - [ ] **Phase 10 — Showcase**: final README (problem, architecture diagram,
-      payment sequence diagram, decisions linked to ADRs, one-command start, demo
-      GIF, "how it was built with agents" section). Tag `v1.0.0`.
+      payment sequence diagram, decisions linked to ADRs, one-command start proven
+      by a CI smoke job, "how it was built with agents" section). Tag `v1.0.0`.
+  - Planned as enabling tasks T-042..T-045 (decision 0029). The demo GIF is
+    optional and unscheduled: it needs a local Docker and a screen recorder.

@@ -190,3 +190,4 @@ Append-only. One line per event: `YYYY-MM-DD · <task|phase> · <event> · <deta
 2026-11-30 · T-041 · review-2 · approve (0/0/0)
 2026-11-30 · T-041 · in_review · PR #107
 2026-12-01 · T-041 · done · PR #107 merged
+2026-12-06 · phase 10 · planned · showcase (no use case, record 0029) → T-042..T-045
