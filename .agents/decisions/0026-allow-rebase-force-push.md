@@ -1,4 +1,4 @@
-# 0022 — Add the record-0008 force-with-lease allows to the session settings
+# 0026 — Add the record-0008 force-with-lease allows to the session settings
 
 - Date: 2026-12-06
 - Trigger: undeclared-protected-path
@@ -65,7 +65,7 @@ The caller now:
    No other change to the file.
 2. Validates the file as JSON and runs `scripts/guard-paths.sh --check`.
 3. Commits this record (`.agents/` bookkeeping), pushes, opens the PR citing
-   records 0020, 0021 and 0022, and asks the staff engineer for `approve-pr`
+   records 0020, 0021 and 0026, and asks the staff engineer for `approve-pr`
    on its head; the gate merges only with `staff-approved`.
 
 ## Protected paths
