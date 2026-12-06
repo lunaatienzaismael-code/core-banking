@@ -59,3 +59,30 @@ VM (446 tests, T-033 pilot).
   `pull_request.closed` comes later (`.agents/autonomy-migration.md`, 3.8).
 - Labels the flow uses: `needs-human`, `agent:running` and `human-approved`
   (the last one is only ever set by the owner).
+
+## GitHub Actions policy for the Autonomy gate (configured by the owner)
+
+The gate runs on `pull_request_target` so that the base branch's workflow
+judges each PR. Since 2026-12-02 GitHub blocks that event on public
+repositories unless an Actions policy allows it ([record
+0024](../.agents/decisions/0024-gate-pull-request-target-policy.md)).
+
+- Policy 25002, "Allow pull_request_target for the Autonomy gate" (Settings →
+  Actions → Policies): enforcement **active**, workflow path include
+  `.github/workflows/autonomy-gate.yml`, exclude empty, rule "restrict
+  events" allowing `pull_request_target`. CI (`pull_request`) is not affected.
+- Renaming `autonomy-gate.yml` requires updating the policy's workflow path.
+- Recreate it with `gh api -X POST -H "X-GitHub-Api-Version: 2026-03-10"
+  repos/{owner}/{repo}/actions/policies --input <file>`, where the file holds
+  the fields above (`conditions.workflow_path`, rule `restrict_action_events`).
+  Only the owner does this: it is a security setting.
+
+**Symptom:** a PR with approval stays `BLOCKED` with no auto-merge; the
+gate's runs end in `startup_failure` with the annotation "GitHub restricts
+`pull_request_target` on public repositories by default". No check run is
+created, so `gh-rest.sh checks` does not show it; `gh-rest.sh gate-runs <sha>`
+does, and `/run-task` stops with `gate-startup-failure`.
+
+**Recovery:** the owner fixes the policy, then closes and reopens each blocked
+PR (a failed `startup_failure` run cannot be re-run). The gate runs again and
+arms auto-merge.
