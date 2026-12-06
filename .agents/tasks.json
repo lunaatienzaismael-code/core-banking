@@ -589,6 +589,58 @@
       "branch": "feat/T-041-stuck-payments-report",
       "pr": 107,
       "review_rounds": 2
+    },
+    {
+      "id": "T-042",
+      "title": "One-command start of the full stack",
+      "phase": 10,
+      "use_case": null,
+      "type": "build",
+      "status": "todo",
+      "depends_on": [],
+      "acceptance_criteria": [],
+      "issue": null,
+      "branch": null,
+      "pr": null
+    },
+    {
+      "id": "T-043",
+      "title": "Architecture and payment sequence diagrams",
+      "phase": 10,
+      "use_case": null,
+      "type": "docs",
+      "status": "todo",
+      "depends_on": [],
+      "acceptance_criteria": [],
+      "issue": null,
+      "branch": null,
+      "pr": null
+    },
+    {
+      "id": "T-044",
+      "title": "How it was built with agents",
+      "phase": 10,
+      "use_case": null,
+      "type": "docs",
+      "status": "todo",
+      "depends_on": [],
+      "acceptance_criteria": [],
+      "issue": null,
+      "branch": null,
+      "pr": null
+    },
+    {
+      "id": "T-045",
+      "title": "Final README",
+      "phase": 10,
+      "use_case": null,
+      "type": "docs",
+      "status": "todo",
+      "depends_on": ["T-042", "T-043", "T-044"],
+      "acceptance_criteria": [],
+      "issue": null,
+      "branch": null,
+      "pr": null
     }
   ]
 }
