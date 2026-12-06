@@ -47,6 +47,12 @@ its "push the branch" bullet.
    `<type>/…` of this repository, never `claude/…`; task or non-task), with
    `H` its `head_sha`, take the first case that applies
    ([record 0008](../../../.agents/decisions/0008-run-task-rebases-behind-prs.md)):
+   - **Gate did not start**: the newest run in `gh-rest.sh gate-runs H` has
+     conclusion `startup_failure` → stop as step 8 with reason
+     `gate-startup-failure`, quoting the PR and the run id
+     ([record 0024](../../../.agents/decisions/0024-gate-pull-request-target-policy.md)).
+     Not a staff-engineer question: do not re-trigger the gate, merge or
+     touch repository settings.
    - **Red** checks on `H` (`gh-rest.sh checks`) → switch to its branch and
      fix it (step 3 on). That is fix attempt 1 or 2. After 2 attempts, ask
      the staff engineer (trigger `ci-red`, step 3).
@@ -74,7 +80,8 @@ its "push the branch" bullet.
         - all `=`, same commit count, PR with its own staff approval record
           → wait in this run until the Autonomy gate check run on the new
           head has completed, then `gh-rest.sh label <pr> staff-approved`.
-          Never over a red check;
+          Never over a red check. While waiting, a `startup_failure` in
+          `gate-runs <new head>` is the `gate-startup-failure` stop above;
         - any `!` or a different commit set → no carry-over: a task PR gets a
           normal evaluator round; a staff-approved PR gets `approve-pr` for
           the new head with the range-diff in `context`, then commit, push,

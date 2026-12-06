@@ -2,7 +2,7 @@
 name: status
 description: Show a compact LedgerFlow status - phase, tasks by state, current branch, latest review, open PR checks.
 disable-model-invocation: true
-allowed-tools: Read, Bash(git status:*), Bash(git branch:*), Bash(git log:*), Bash(scripts/gh-rest.sh list-prs:*), Bash(scripts/gh-rest.sh checks:*), Bash(scripts/gh-rest.sh pr-state:*), Bash(scripts/gh-rest.sh list-issues:*), Bash(scripts/check-task-sync.sh), Bash(scripts/review-defects.sh)
+allowed-tools: Read, Bash(git status:*), Bash(git branch:*), Bash(git log:*), Bash(scripts/gh-rest.sh list-prs:*), Bash(scripts/gh-rest.sh checks:*), Bash(scripts/gh-rest.sh gate-runs:*), Bash(scripts/gh-rest.sh pr-state:*), Bash(scripts/gh-rest.sh list-issues:*), Bash(scripts/check-task-sync.sh), Bash(scripts/review-defects.sh)
 ---
 
 # /status
@@ -18,7 +18,10 @@ Gather:
 4. For the active task: latest `.agents/tasks/<id>/review-*.json` verdict and
    counts; `logs/test-summary.json` status if present.
 5. Open PRs: `scripts/gh-rest.sh list-prs open` and `scripts/gh-rest.sh checks <head_sha>`
-   for each (REST; `gh pr` does not work in cloud sessions). Open questions:
+   for each (REST; `gh pr` does not work in cloud sessions), plus
+   `scripts/gh-rest.sh gate-runs <head_sha>`: if the newest run's conclusion
+   is `startup_failure`, report "gate no arrancó" with the run id (it creates
+   no check run, so `checks` misses it; `docs/development.md`). Open questions:
    `scripts/gh-rest.sh list-issues open needs-human`.
 6. Last 3 lines of `.agents/progress.md`.
 7. `scripts/check-task-sync.sh` — tasks.json vs GitHub (title, milestone,
