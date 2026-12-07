@@ -1,0 +1,55 @@
+{
+  "task_id": "T-042",
+  "round": 2,
+  "base": "25577172c94f22d20ad1558349f45ba87aee0658",
+  "head": "cc31a023fe0bf4ebb93bef093ed86b3caa82328e",
+  "test_run": { "commit": null, "status": "missing", "dirty": false },
+  "ci_e2e": "success",
+  "verdict": "approve",
+  "summary": "Evidence per staff decision 0031: no local test-summary exists (dockerd cannot start in the VM), so the SHA-bound CI check runs on head are the evidence. Build and test, Stack smoke test, End-to-end tests, Docker image and Mutation testing are success. Autonomy gate is red only because the PR is draft with Verdict: CHANGES. Tree clean outside .agents. No Java changed; compose profile and smoke job match B1-B4, nit from round 1 fixed in 61d28fe.",
+  "acceptance_criteria": [
+    {
+      "id": "B1",
+      "status": "met",
+      "evidence": "Profile app on ledger-, payment- and risk-service, built from existing Dockerfiles (context ..), wired to the existing DBs, kafka:19092, schema-registry, and redis for risk. CI Stack smoke test is success on head.",
+      "test": "CI: Stack smoke test",
+      "file": "infra/docker-compose.yml",
+      "line": 119
+    },
+    {
+      "id": "B2",
+      "status": "met",
+      "evidence": "The one command (--profile app up -d --build --wait, plus --wait-timeout 600) is documented in the compose header and is the exact command CI runs; services have healthchecks so --wait is meaningful.",
+      "test": "CI: Stack smoke test",
+      "file": "infra/docker-compose.yml",
+      "line": 8
+    },
+    {
+      "id": "B3",
+      "status": "met",
+      "evidence": "Job stack-smoke runs the same command, curls /actuator/health on 8080/8081/8082 asserting status UP, dumps logs on failure and tears down with down -v under if: always(). Green on head.",
+      "test": "CI: Stack smoke test",
+      "file": ".github/workflows/ci.yml",
+      "line": 91
+    },
+    {
+      "id": "B4",
+      "status": "met",
+      "evidence": "Diff touches only ci.yml, infra/docker-compose.yml and .agents/; no service code or config defaults changed (env overrides only). Existing jobs unchanged.",
+      "test": null,
+      "file": "infra/docker-compose.yml",
+      "line": null
+    }
+  ],
+  "findings": [
+    {
+      "severity": "nit",
+      "category": "acceptance",
+      "defect_type": "other",
+      "file": "infra/docker-compose.yml",
+      "line": 8,
+      "description": "The review rule requires a local test-summary pass on head; none exists. Approval relies on the committed staff-engineer exception (decision 0031) with CI Build and test as evidence. Merge still needs staff-approved because .github/workflows/** is protected.",
+      "rule": "AUTONOMY.md Review evidence; decision 0031"
+    }
+  ]
+}
