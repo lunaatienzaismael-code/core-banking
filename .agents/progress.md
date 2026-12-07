@@ -199,3 +199,4 @@ Append-only. One line per event: `YYYY-MM-DD · <task|phase> · <event> · <deta
 2026-12-07 · T-043 · started · docs/T-043-architecture-diagrams
 2026-12-07 · T-043 · test-runner · local fail (Docker-only AvroRoundTripIT); record 0033: draft PR, CI Build and test as evidence
 2026-12-07 · T-043 · in_review · draft PR, Verdict: CHANGES (evidence pending)
+2026-12-07 · T-043 · review-1 · approve · evidence: CI check runs on head e769d63 (records 0031, 0033)

@@ -1,0 +1,51 @@
+{
+  "task_id": "T-043",
+  "round": 1,
+  "base": "cf3a7eb52012a2dc2da26055e071f6e1ee8430d0",
+  "head": "e769d63b1b1631a6fa38883747d425e148ac36d9",
+  "test_run": {
+    "commit": "f0bb5e5885a4ae5b96804fc08dacf7b8b507754f",
+    "status": "fail",
+    "dirty": false
+  },
+  "ci_e2e": "success",
+  "verdict": "approve",
+  "summary": "Docs-only diff (docs/architecture.md). Arrows and topics checked against ADRs 0004, 0009-0015 and the code. Local run is Docker-only: 38/38 unit pass, AvroRoundTripIT errors. Under records 0031/0033 the CI check runs on head are the evidence: Build and test, E2E, Stack smoke, Docker image and Mutation are success. The Autonomy gate is red only because the PR is a draft.",
+  "acceptance_criteria": [
+    {
+      "id": "B1",
+      "status": "met",
+      "evidence": "Mermaid flowchart with three services, three databases, Kafka, Schema Registry, Redis (risk only). Topics and relays match OutboxConfiguration and PaymentSagaListener (payments.events, risk.replies, ledger.replies). Not testable by code; reviewed doc.",
+      "test": null,
+      "file": "docs/architecture.md",
+      "line": 16
+    },
+    {
+      "id": "B2",
+      "status": "met",
+      "evidence": "Sequence covers idempotent create, outbox, Kafka, inbox, risk step (amount then velocity), reservation, posting and ReleaseFunds compensation. Matches the ADR 0012 command and reply table. Not testable by code; reviewed doc.",
+      "test": null,
+      "file": "docs/architecture.md",
+      "line": 99
+    },
+    {
+      "id": "B3",
+      "status": "met",
+      "evidence": "Each diagram is followed by an ADR and code traceability section; section 3 states the invariants of ADRs 0004, 0009 and 0012. Referenced classes exist.",
+      "test": null,
+      "file": "docs/architecture.md",
+      "line": 80
+    }
+  ],
+  "findings": [
+    {
+      "severity": "nit",
+      "category": "docs",
+      "defect_type": "other",
+      "file": "docs/architecture.md",
+      "line": 77,
+      "description": "The text says the compose `app` profile adds the three services. I did not verify the profile name in infra/docker-compose.yml.",
+      "suggestion": "Confirm the profile name against docs/development.md."
+    }
+  ]
+}
