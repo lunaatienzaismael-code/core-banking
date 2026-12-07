@@ -4,6 +4,10 @@
 # ./mvnw -pl risk-service spring-boot:run      (port 8082, risk-db, redis)
 #
 #   docker compose -f infra/docker-compose.yml up -d
+#
+# Whole stack (the three services plus everything above), one command:
+#   docker compose -f infra/docker-compose.yml --profile app up -d --build --wait
+# ledger-service :8080, payment-service :8081, risk-service :8082.
 name: ledgerflow
 
 services:
@@ -111,6 +115,108 @@ services:
       interval: 5s
       timeout: 3s
       retries: 20
+
+  ledger-service:
+    profiles: ["app"]
+    build:
+      context: ..
+      dockerfile: ledger-service/Dockerfile
+    image: ledgerflow/ledger-service:local
+    depends_on:
+      ledger-db:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+      schema-registry:
+        condition: service_healthy
+    environment:
+      LEDGER_DB_URL: jdbc:postgresql://ledger-db:5432/ledger
+      LEDGER_KAFKA_BOOTSTRAP_SERVERS: kafka:19092
+      LEDGER_SCHEMA_REGISTRY_URL: http://schema-registry:8081
+    ports:
+      - "8080:8080"
+    healthcheck:
+      test:
+        - CMD
+        - bash
+        - -c
+        - >-
+          exec 3<>/dev/tcp/localhost/8080 &&
+          printf 'GET /actuator/health HTTP/1.0\r\n\r\n' >&3 &&
+          grep -q '"status":"UP"' <&3
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+
+  payment-service:
+    profiles: ["app"]
+    build:
+      context: ..
+      dockerfile: payment-service/Dockerfile
+    image: ledgerflow/payment-service:local
+    depends_on:
+      payment-db:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+      schema-registry:
+        condition: service_healthy
+    environment:
+      PAYMENT_DB_URL: jdbc:postgresql://payment-db:5432/payment
+      PAYMENT_KAFKA_BOOTSTRAP_SERVERS: kafka:19092
+      PAYMENT_SCHEMA_REGISTRY_URL: http://schema-registry:8081
+    ports:
+      - "8081:8081"
+    healthcheck:
+      test:
+        - CMD
+        - bash
+        - -c
+        - >-
+          exec 3<>/dev/tcp/localhost/8081 &&
+          printf 'GET /actuator/health HTTP/1.0\r\n\r\n' >&3 &&
+          grep -q '"status":"UP"' <&3
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+
+  risk-service:
+    profiles: ["app"]
+    build:
+      context: ..
+      dockerfile: risk-service/Dockerfile
+    image: ledgerflow/risk-service:local
+    depends_on:
+      risk-db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+      schema-registry:
+        condition: service_healthy
+    environment:
+      RISK_DB_URL: jdbc:postgresql://risk-db:5432/risk
+      RISK_KAFKA_BOOTSTRAP_SERVERS: kafka:19092
+      RISK_SCHEMA_REGISTRY_URL: http://schema-registry:8081
+      RISK_REDIS_HOST: redis
+    ports:
+      - "8082:8082"
+    healthcheck:
+      test:
+        - CMD
+        - bash
+        - -c
+        - >-
+          exec 3<>/dev/tcp/localhost/8082 &&
+          printf 'GET /actuator/health HTTP/1.0\r\n\r\n' >&3 &&
+          grep -q '"status":"UP"' <&3
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
 
 volumes:
   ledger-db-data:

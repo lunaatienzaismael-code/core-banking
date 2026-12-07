@@ -88,6 +88,27 @@ jobs:
       - name: Build risk-service image
         run: docker build -f risk-service/Dockerfile -t ledgerflow/risk-service:ci .
 
+  # The documented one-command start (T-042): same command as the README, then a health probe per service.
+  stack-smoke:
+    name: Stack smoke test
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - uses: actions/checkout@v7
+      - name: Start the full stack
+        run: docker compose -f infra/docker-compose.yml --profile app up -d --build --wait --wait-timeout 600
+      - name: Check /actuator/health of each service
+        run: |
+          for port in 8080 8081 8082; do
+            curl -fsS "http://localhost:${port}/actuator/health" | tee /dev/stderr | grep -q '"status":"UP"'
+          done
+      - name: Show service logs on failure
+        if: failure()
+        run: docker compose -f infra/docker-compose.yml --profile app logs --no-color --tail=100
+      - name: Tear down
+        if: always()
+        run: docker compose -f infra/docker-compose.yml --profile app down -v
+
   # Both services as Docker images (T-032); its own job so "Build and test" keeps its time.
   e2e:
     name: End-to-end tests
