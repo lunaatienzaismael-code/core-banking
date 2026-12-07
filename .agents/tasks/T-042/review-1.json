@@ -1,0 +1,37 @@
+{
+  "task_id": "T-042",
+  "round": 1,
+  "base": "2557717",
+  "head": "98a5f1753c6ff5e54ceef19b4e9b44b1d2eb9d86",
+  "test_run": { "commit": "80ba7a79dfd8602017ce7791c43f3fc928fa8680", "status": "fail", "dirty": false },
+  "ci_e2e": "absent",
+  "verdict": "request_changes",
+  "summary": "Compose app profile and Stack smoke test job look correct and env vars match the application.yml placeholders, with no service code changed. Approve is blocked by evidence: the local test-summary status is fail (AvroRoundTripIT, Docker unavailable) and no CI run exists yet to prove B1-B3.",
+  "acceptance_criteria": [
+    { "id": "B1", "status": "partial", "evidence": "Three services under profile app, built from existing Dockerfiles, env vars match application.yml (LEDGER_/PAYMENT_/RISK_ DB, Kafka, Schema Registry, RISK_REDIS_HOST). Not yet proven by a running stack.", "test": null, "file": "infra/docker-compose.yml", "line": 119 },
+    { "id": "B2", "status": "partial", "evidence": "Command documented in the compose header comment and used verbatim in CI. Proof pending CI run.", "test": null, "file": "infra/docker-compose.yml", "line": 8 },
+    { "id": "B3", "status": "partial", "evidence": "stack-smoke job runs the command (plus --wait-timeout), curls /actuator/health on 8080/8081/8082 for UP and tears down with if: always(). No CI check run on head yet.", "test": null, "file": ".github/workflows/ci.yml", "line": 92 },
+    { "id": "B4", "status": "met", "evidence": "Diff touches only infra/docker-compose.yml, ci.yml and .agents files; no service code or config.", "test": null, "file": "infra/docker-compose.yml", "line": null }
+  ],
+  "findings": [
+    {
+      "severity": "blocker",
+      "category": "acceptance",
+      "defect_type": "other",
+      "file": ".agents/tasks/T-042/logs/test-summary.json",
+      "line": null,
+      "description": "Evidence is missing for approval: test-summary status is fail (AvroRoundTripIT error, Docker unavailable in the VM) and was run on 80ba7a7, not head 98a5f17 (head adds only .agents changes). CI checks on head are empty, so the Stack smoke test has not run.",
+      "suggestion": "Push and open the PR, get 'Build and test' and 'Stack smoke test' green, then re-review with a passing run or CI as the evidence.",
+      "rule": "AUTONOMY.md Review evidence"
+    },
+    {
+      "severity": "nit",
+      "category": "acceptance",
+      "defect_type": "other",
+      "file": "infra/docker-compose.yml",
+      "line": 8,
+      "description": "The documented command omits --wait-timeout while CI adds --wait-timeout 600, so CI does not run exactly the command B3 and B2 describe. Cold builds may exceed the default wait.",
+      "suggestion": "Use the same command in docs and CI, or note the extra flag."
+    }
+  ]
+}
