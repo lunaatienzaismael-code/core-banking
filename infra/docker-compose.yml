@@ -6,7 +6,7 @@
 #   docker compose -f infra/docker-compose.yml up -d
 #
 # Whole stack (the three services plus everything above), one command:
-#   docker compose -f infra/docker-compose.yml --profile app up -d --build --wait
+#   docker compose -f infra/docker-compose.yml --profile app up -d --build --wait --wait-timeout 600
 # ledger-service :8080, payment-service :8081, risk-service :8082.
 name: ledgerflow
 
