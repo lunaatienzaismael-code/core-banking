@@ -192,3 +192,5 @@ Append-only. One line per event: `YYYY-MM-DD · <task|phase> · <event> · <deta
 2026-12-01 · T-041 · done · PR #107 merged
 2026-12-06 · phase 10 · planned · showcase (no use case, record 0029) → T-042..T-045
 2026-12-07 · T-042 · started · build/T-042-start-full-stack (issues #115-#118 and milestone #10 created)
+2026-12-07 · T-042 · review-1 · request_changes · evidence only (no Docker in VM); record 0031: draft PR, CI as round-2 evidence
+2026-12-07 · T-042 · in_review · draft PR, Verdict: CHANGES
