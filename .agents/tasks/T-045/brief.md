@@ -1,7 +1,7 @@
 # T-045 — Final README
 
 - Use case: none (enabling work, record 0029) · Phase: 10 · Type: docs
-- Issue: #TBD · Branch: `docs/T-045-final-readme`
+- Issue: #118 · Branch: `docs/T-045-final-readme`
 - Depends on: T-042, T-043, T-044
 
 ## Goal

@@ -1,7 +1,7 @@
 # T-042 — One-command start of the full stack
 
 - Use case: none (enabling work, record 0029) · Phase: 10 · Type: build
-- Issue: #TBD · Branch: `build/T-042-start-full-stack`
+- Issue: #115 · Branch: `build/T-042-start-full-stack`
 - Depends on: none
 
 ## Goal

@@ -1,7 +1,7 @@
 # T-044 — How it was built with agents
 
 - Use case: none (enabling work, record 0029) · Phase: 10 · Type: docs
-- Issue: #TBD · Branch: `docs/T-044-built-with-agents`
+- Issue: #117 · Branch: `docs/T-044-built-with-agents`
 - Depends on: none
 
 ## Goal
