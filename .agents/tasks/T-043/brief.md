@@ -1,7 +1,7 @@
 # T-043 — Architecture and payment sequence diagrams
 
 - Use case: none (enabling work, record 0029) · Phase: 10 · Type: docs
-- Issue: #TBD · Branch: `docs/T-043-architecture-diagrams`
+- Issue: #116 · Branch: `docs/T-043-architecture-diagrams`
 - Depends on: none
 
 ## Goal
