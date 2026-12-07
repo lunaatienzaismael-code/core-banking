@@ -194,3 +194,4 @@ Append-only. One line per event: `YYYY-MM-DD · <task|phase> · <event> · <deta
 2026-12-07 · T-042 · started · build/T-042-start-full-stack (issues #115-#118 and milestone #10 created)
 2026-12-07 · T-042 · review-1 · request_changes · evidence only (no Docker in VM); record 0031: draft PR, CI as round-2 evidence
 2026-12-07 · T-042 · in_review · draft PR, Verdict: CHANGES
+2026-12-07 · T-042 · review-2 · approve · evidence: CI check runs on head cc31a02 (record 0031)
