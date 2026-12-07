@@ -197,3 +197,5 @@ Append-only. One line per event: `YYYY-MM-DD · <task|phase> · <event> · <deta
 2026-12-07 · T-042 · review-2 · approve · evidence: CI check runs on head cc31a02 (record 0031)
 2026-12-07 · T-042 · done · PR #119 merged
 2026-12-07 · T-043 · started · docs/T-043-architecture-diagrams
+2026-12-07 · T-043 · test-runner · local fail (Docker-only AvroRoundTripIT); record 0033: draft PR, CI Build and test as evidence
+2026-12-07 · T-043 · in_review · draft PR, Verdict: CHANGES (evidence pending)
