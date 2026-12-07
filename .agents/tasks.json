@@ -596,7 +596,7 @@
       "phase": 10,
       "use_case": null,
       "type": "build",
-      "status": "in_review",
+      "status": "done",
       "depends_on": [],
       "acceptance_criteria": [],
       "issue": 115,
@@ -609,11 +609,11 @@
       "phase": 10,
       "use_case": null,
       "type": "docs",
-      "status": "todo",
+      "status": "in_progress",
       "depends_on": [],
       "acceptance_criteria": [],
       "issue": 116,
-      "branch": null,
+      "branch": "docs/T-043-architecture-diagrams",
       "pr": null
     },
     {
