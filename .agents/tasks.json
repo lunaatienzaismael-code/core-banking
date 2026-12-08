@@ -609,7 +609,7 @@
       "phase": 10,
       "use_case": null,
       "type": "docs",
-      "status": "in_review",
+      "status": "done",
       "depends_on": [],
       "acceptance_criteria": [],
       "issue": 116,
@@ -622,11 +622,11 @@
       "phase": 10,
       "use_case": null,
       "type": "docs",
-      "status": "todo",
+      "status": "in_progress",
       "depends_on": [],
       "acceptance_criteria": [],
       "issue": 117,
-      "branch": null,
+      "branch": "docs/T-044-built-with-agents",
       "pr": null
     },
     {
