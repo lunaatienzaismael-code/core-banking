@@ -85,7 +85,7 @@ starts.
     unscheduled; each needs a use case with ACs before it is built. Metrics
     would build on the ADR 0015 report events. See decision 0017.
 
-- [ ] **Phase 10 — Showcase**: final README (problem, architecture diagram,
+- [x] **Phase 10 — Showcase**: final README (problem, architecture diagram,
       payment sequence diagram, decisions linked to ADRs, one-command start proven
       by a CI smoke job, "how it was built with agents" section). Tag `v1.0.0`.
   - Planned as enabling tasks T-042..T-045 (decision 0029). The demo GIF is

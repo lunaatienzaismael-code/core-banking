@@ -635,7 +635,7 @@
       "phase": 10,
       "use_case": null,
       "type": "docs",
-      "status": "in_review",
+      "status": "done",
       "depends_on": ["T-042", "T-043", "T-044"],
       "acceptance_criteria": [],
       "issue": 118,

@@ -211,3 +211,4 @@ Append-only. One line per event: `YYYY-MM-DD · <task|phase> · <event> · <deta
 2026-12-08 · T-045 · started · docs/T-045-final-readme
 2026-12-08 · T-045 · review-1 · approve · evidence: CI check runs on head
 2026-12-08 · T-045 · in_review · PR #123
+2026-12-08 · T-045 · done · PR #123 merged
