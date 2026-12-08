@@ -93,6 +93,10 @@ its "push the branch" bullet.
      - a PR with its own approval record, no `staff-approved`, green checks
        and a completed gate run on `H` → `approve-pr` for `H` (the
        carry-over cannot be proven any more: fail closed).
+     - a task PR whose body says `Verdict: PENDING` and whose check runs on
+       `H` have all completed → switch to its branch and finish the
+       evidence-pending path of step 7 (evaluator round, then `update-pr`).
+       A red check is the red case above, not this one.
    - **Otherwise** (green or pending, up to date, approved or auto-merge
      armed) → exit with "waiting for PR #n". Do nothing else.
 
@@ -195,14 +199,28 @@ SHA may touch only `.agents/`.
 
 - `git push -u origin <branch>`.
 - Write the PR body from `.github/pull_request_template.md`: `Closes #<issue>`,
-  the verdict and review path, and one line exactly `Verdict: APPROVE`, or
-  `Verdict: CHANGES` after 3 rounds without approval.
+  the verdict and review path, and one line exactly `Verdict: APPROVE`,
+  `Verdict: CHANGES` after 3 rounds without approval, or `Verdict: PENDING`
+  on the evidence-pending path below.
 - `scripts/gh-rest.sh open-pr --head <branch> --title "<conventional title>"
-  --body-file <file> --milestone <n>`, with `--draft` when the verdict is
-  `CHANGES`.
+  --body-file <file> --milestone <n>`. Step-7 PRs are never drafts: only
+  `Verdict: APPROVE` merges, so the gate already holds the others.
+- **Evidence-pending path** (records 0031, 0033, 0034): when the local run
+  fails only on Docker-environment errors (`AUTONOMY.md` "Review evidence"),
+  push and open the PR with `Verdict: PENDING` before the review. Wait for the
+  head's check runs (`gh-rest.sh checks <head>`), then run the evaluator round
+  with the CI evidence:
+  - `approve` → commit the bookkeeping (`.agents/` only), push, and
+    `scripts/gh-rest.sh update-pr <pr> --verdict APPROVE`;
+  - `request_changes` → the normal loop (max 3 rounds); if it ends without
+    approval, `update-pr <pr> --verdict CHANGES`.
+- The verdict line changes only through `gh-rest.sh update-pr`, never by
+  editing the body another way.
 - `scripts/gh-rest.sh comment <pr> --body-file <file>`: the evaluator verdict
   (counts by severity) and the latest `review-N.json` path.
 - `CHANGES` → ask the staff engineer (trigger `review-exhausted`, step 3).
+  If an extension it grants ends in `approve`, run
+  `gh-rest.sh update-pr <pr> --verdict APPROVE`; nothing else is needed.
 - **Approval** — a PR that touches a protected path, a plan or phase-close
   PR, or any non-task PR: delegate to **staff-engineer** with
   `trigger: approve-pr`, the PR number and its head SHA. On `approve`, commit
@@ -222,5 +240,6 @@ On any stop condition in `AUTONOMY.md` (a judgment call is not one: step 3):
 - `scripts/gh-rest.sh label <issue> needs-human`, then
   `scripts/gh-rest.sh unlabel <issue> agent:running`;
 - if the branch has commits, push it and open a draft PR so the work is not
-  lost (not on a `push-denied` stop);
+  lost (not on a `push-denied` stop). This is the only draft the flow opens:
+  the work is handed to the owner, who can mark it ready;
 - regenerate `STATE.md` and commit it on the branch, if there is one.
