@@ -15,6 +15,7 @@
 #   scripts/gh-rest.sh label <issue-or-pr> <label>...
 #   scripts/gh-rest.sh unlabel <issue-or-pr> <label>
 #   scripts/gh-rest.sh close-issue <n> [--comment-file <file>]
+#   scripts/gh-rest.sh update-pr <pr> --verdict APPROVE|CHANGES|PENDING
 #   scripts/gh-rest.sh create-milestone <title>
 #   scripts/gh-rest.sh close-milestone <n>
 #   scripts/gh-rest.sh create-issue --title <title> --body-file <file> [--milestone <n>]
@@ -35,10 +36,15 @@
 #   create-*     {"number","url"}  (milestone: url is null)
 #   close-milestone {"number","state"}
 #   close-issue  {"number","state"}
+#   update-pr    {"number","verdict","changed"}  # edits only the one `Verdict:` line
 # Exit code: 0 on success, 2 on GitHub or usage errors, 3 when refused.
 #
 # Refused on purpose (exit 3): adding or removing the label `human-approved`
 # (the owner's own mark, AUTONOMY.md), and any base branch other than main.
+# update-pr refuses a PR that is not open, a body without exactly one
+# `Verdict: APPROVE|CHANGES|PENDING` line, and APPROVE unless the head branch
+# is a task branch whose latest review-N.json at the head says `approve`
+# (record 0034; the gate still checks ancestry and the .agents/-only rule).
 # `staff-approved` is allowed: the gate accepts it only with a staff-engineer
 # record. There is no merge subcommand: merges happen through the Autonomy gate.
 set -euo pipefail
@@ -140,6 +146,48 @@ case "$cmd" in
       api -X POST "repos/{owner}/{repo}/issues/$n/comments" -F body=@"$2" > /dev/null
     fi
     api -X PATCH "repos/{owner}/{repo}/issues/$n" -f state=closed -f state_reason=completed --jq '{number, state}'
+    ;;
+  update-pr)
+    usage="usage: update-pr <pr> --verdict APPROVE|CHANGES|PENDING"
+    [[ $# -eq 3 && "$2" == --verdict ]] || die "$usage"
+    n="$1" verdict="$3"
+    [[ "$verdict" =~ ^(APPROVE|CHANGES|PENDING)$ ]] || die "$usage"
+    body_file="$(mktemp)"; trap 'rm -f "$body_file"' EXIT
+    # Validates the PR and writes the body with only the verdict line replaced.
+    # Prints "<head sha> <head branch> <changed>"; exits 3 when refused.
+    read -r head_sha head_ref changed < <(api "repos/{owner}/{repo}/pulls/$n" | python3 -c '
+import json, re, sys
+pr, verdict, out = json.load(sys.stdin), sys.argv[1], sys.argv[2]
+def refuse(msg):
+    print(f"gh-rest: refused: {msg}", file=sys.stderr); print("REFUSED"); sys.exit(0)
+num = pr["number"]
+if pr["state"] != "open": refuse(f"PR #{num} is not open")
+if pr["base"]["ref"] != "main": refuse("base must be main")
+body = pr["body"] or ""
+line = re.compile(r"^Verdict: (APPROVE|CHANGES|PENDING)(\r?)$", re.M)
+found = line.findall(body)
+if len(found) != 1: refuse(f"the body needs exactly one Verdict line, found {len(found)}")
+new = line.sub(lambda m: f"Verdict: {verdict}{m.group(2)}", body)
+open(out, "w").write(new)
+print(pr["head"]["sha"], pr["head"]["ref"], str(new != body).lower())
+' "$verdict" "$body_file") || true
+    [[ "${head_sha:-}" == REFUSED ]] && exit 3
+    [[ -n "${head_sha:-}" ]] || die "could not read PR #$n"
+    if [[ "$verdict" == APPROVE ]]; then
+      # Only the latest review at the head is checked here. Ancestry and the
+      # .agents/-only rule after the reviewed SHA are the gate's (record 0034).
+      [[ "$head_ref" =~ ^(feat|fix|test|build|docs|chore|refactor|ci)/(T-[0-9]+)- ]] \
+        || refuse "APPROVE is only for task branches; $head_ref is not one"
+      task="${BASH_REMATCH[2]}"
+      latest="$(api "repos/{owner}/{repo}/contents/.agents/tasks/$task?ref=$head_sha" --jq '.[].name' 2>/dev/null \
+        | sed -n 's/^review-\([0-9][0-9]*\)\.json$/\1/p' | sort -n | tail -1)"
+      [[ -n "$latest" ]] || refuse "no review-N.json for $task at $head_sha"
+      review_verdict="$(api "repos/{owner}/{repo}/contents/.agents/tasks/$task/review-$latest.json?ref=$head_sha" --jq '.content' \
+        | python3 -c 'import base64, json, sys; print(json.loads(base64.b64decode(sys.stdin.read())).get("verdict"))')"
+      [[ "$review_verdict" == approve ]] || refuse "review-$latest.json of $task at $head_sha is $review_verdict, not approve"
+    fi
+    [[ "$changed" == true ]] && api -X PATCH "repos/{owner}/{repo}/pulls/$n" -F body=@"$body_file" > /dev/null
+    printf '{"number":%s,"verdict":"%s","changed":%s}\n' "$n" "$verdict" "$changed"
     ;;
   create-issue)
     title="" body="" milestone=""
