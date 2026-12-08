@@ -207,3 +207,5 @@ Append-only. One line per event: `YYYY-MM-DD · <task|phase> · <event> · <deta
 2026-12-08 · T-044 · review-2 · approve · evidence: CI check runs on head 63075cc
 2026-12-08 · T-044 · in_review · PR #121
 2026-12-08 · T-044 · note · review-2 approved 63075cc on a local run of d02728d (not the reviewed SHA); merged on green CI, nothing undone; the evaluator now applies the explicit rule (record 0035)
+2026-12-08 · T-044 · done · PR #121 merged
+2026-12-08 · T-045 · started · docs/T-045-final-readme
