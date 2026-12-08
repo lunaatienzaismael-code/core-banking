@@ -202,3 +202,7 @@ Append-only. One line per event: `YYYY-MM-DD · <task|phase> · <event> · <deta
 2026-12-07 · T-043 · review-1 · approve · evidence: CI check runs on head e769d63 (records 0031, 0033)
 2026-12-08 · T-043 · done · PR #120 merged
 2026-12-08 · T-044 · started · docs/T-044-built-with-agents
+2026-12-08 · T-044 · test-runner · local fail (Docker-only AvroRoundTripIT); records 0031, 0033
+2026-12-08 · T-044 · review-1 · request_changes · no CI evidence yet (branch unpushed)
+2026-12-08 · T-044 · review-2 · approve · evidence: CI check runs on head 63075cc
+2026-12-08 · T-044 · in_review · PR #121
