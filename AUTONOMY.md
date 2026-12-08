@@ -49,7 +49,9 @@ review that the bot cannot give replaces `human-approved`.
   that holds the bookkeeping (`tasks.json`, `progress.md`, `STATE.md`).
 - Push the task branch and open the PR with
   `.github/pull_request_template.md`, `Closes #N`, one exact line
-  `Verdict: APPROVE` or `Verdict: CHANGES`, and the verdict as a PR comment.
+  `Verdict: APPROVE`, `Verdict: CHANGES` or `Verdict: PENDING`, and the
+  verdict as a PR comment. Only `APPROVE` can merge; the line is changed only
+  with `scripts/gh-rest.sh update-pr` (record 0034).
 - Mark merged tasks `done` during the next task's reconciliation. That
   bookkeeping rides on the new branch, never on `main`.
 - Merge happens only through the gate's auto-merge, when the PR carries
@@ -61,7 +63,25 @@ review that the bot cannot give replaces `human-approved`.
 The evaluator approves only on evidence bound to a commit:
 
 - the local run (`scripts/test-summary.sh`) passed on the reviewed SHA with a
-  clean tree;
+  clean tree, **or**, when the local run fails only for lack of Docker
+  (records 0033, 0034), all of these hold:
+  1. `test-summary.json` is for the reviewed SHA with `dirty` `false`, empty
+     `build_errors`, and every entry in `failures` is an `error` in the
+     `integration` suite whose cause in the log is the missing Docker
+     environment (Testcontainers "Could not find a valid Docker environment"
+     or the docker socket refused). Any `failed` assertion, any unit or
+     ArchUnit failure, or any Spotless or compile error disqualifies it;
+  2. the CI **Build and test** check run on that SHA is `success`. `pending`
+     is not enough (wait or `request_changes`); `absent` is not enough
+     either: the branch must be pushed and its PR opened with
+     `Verdict: PENDING` first;
+  3. the End-to-end rule below applies unchanged;
+  4. `review-N.json` records both with the existing fields (no
+     `review.schema.json` change): `test_run` holds the local run, and
+     `summary` names the classified causes and the CI check run id and
+     conclusion.
+
+  No integration test is quarantined, skipped or tagged to get there;
 - the CI **End-to-end tests** job on the PR head SHA is not red. The e2e
   suite does not run in the cloud VM (`docker build` has no network there,
   issue #76), so CI is where it is validated;

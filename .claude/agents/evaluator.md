@@ -39,7 +39,20 @@ You review commits, not a work tree. Record what you saw in `test_run` and `ci_e
 - `git status --porcelain -- . ':(exclude).agents'` is empty, and `head` is the SHA of
   `HEAD`;
 - `test-summary.json` has `status` `pass`, `dirty` `false` and `commit` equal to `head`
-  (a run of an older commit proves nothing about this one);
+  (a run of an older commit proves nothing about this one), **or**, when the local run
+  fails only for lack of Docker (records 0033, 0034), all of these hold:
+  1. `test-summary.json` has `commit` equal to `head`, `dirty` `false`, empty
+     `build_errors`, and every entry in `failures` is an `error` in the `integration`
+     suite whose cause in the log is the missing Docker environment (Testcontainers
+     "Could not find a valid Docker environment" or the docker socket refused). Any
+     `failed` assertion, any unit or ArchUnit failure, or any Spotless or compile error
+     disqualifies it;
+  2. the CI `Build and test` check run on `head` is `success`. `pending` → wait or
+     `request_changes`; `absent` → `request_changes`: the branch must be pushed and
+     its PR opened with `Verdict: PENDING` first;
+  3. record both in `review-N.json` with the existing fields: `test_run` holds the local
+     run, and `summary` names the classified causes and the CI `Build and test` check run
+     id and conclusion. Do not change `review.schema.json`;
 - the `End-to-end tests` check run on `head` is not `failure`. `absent` or `pending` is
   fine: the e2e suite does not run in the cloud VM, and the required check blocks the
   merge until it is green.
