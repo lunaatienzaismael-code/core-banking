@@ -88,10 +88,11 @@ itself (`AUTONOMY.md`, `.claude/**`, the guard scripts). Three layers read it:
   that label needs a committed record and is removed by every push. The gate
   is the real barrier.
 
-PRs [#111](https://github.com/lunaatienzaismael-code/core-banking/pull/111)
-(allow rebase force-push) and
-[#119](https://github.com/lunaatienzaismael-code/core-banking/pull/119)
-(start the full stack) went through this path.
+PRs #111 (allow rebase force-push, record
+[0027](../.agents/decisions/0027-approve-pr-111-allow-rebase-force-push.md)) and
+#119 (start the full stack, record
+[0032](../.agents/decisions/0032-approve-pr-119-t042-start-full-stack.md))
+went through this path.
 
 ## Limits
 
