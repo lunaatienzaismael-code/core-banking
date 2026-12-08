@@ -1,0 +1,19 @@
+{
+  "task_id": "T-045",
+  "round": 1,
+  "base": "86cb33d",
+  "head": "49d8a96dfd608321c00ed18a131623d5fbcb51f1",
+  "test_run": {"commit": "538b1b0cf7ca7b8b46dd42e6abca5b4145f08147", "status": "fail", "dirty": false},
+  "ci_e2e": "success",
+  "verdict": "approve",
+  "summary": "Docs-only README change. Local run (538b1b0; HEAD adds only .agents files) failed solely on one integration error, AvroRoundTripIT, from missing Docker (Testcontainers 'Could not find a valid Docker environment'); 38 unit tests pass, no build errors. CI Build and test on head is success; e2e, smoke, mutation and image checks also success. Autonomy gate failure is the expected Verdict: PENDING.",
+  "acceptance_criteria": [
+    {"id": "B1", "status": "met", "evidence": "Phase 2 status replaced by 'all planned phases built'; problem and four ledger invariants stated, linked to docs/architecture.md section 3 (exists).", "test": null, "file": "README.md", "line": 7},
+    {"id": "B2", "status": "met", "evidence": "Links docs/architecture.md (diagrams), docs/agents.md, and a table linking ADRs 0001-0015, all of which exist.", "test": null, "file": "README.md", "line": 35},
+    {"id": "B3", "status": "met", "evidence": "README line 66 matches infra/docker-compose.yml:9 and ci.yml:99 verbatim; test and e2e commands (scripts/e2e.sh) preserved.", "test": null, "file": "README.md", "line": 66},
+    {"id": "B4", "status": "met", "evidence": "No demo GIF in the README.", "test": null, "file": "README.md", "line": null}
+  ],
+  "findings": [
+    {"severity": "nit", "category": "docs", "defect_type": "other", "file": "README.md", "line": null, "description": "The local test-summary commit (538b1b0) differs from head by a .agents-only bookkeeping commit; the schema accepts that, so recorded only for traceability."}
+  ]
+}

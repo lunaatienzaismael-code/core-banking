@@ -635,12 +635,12 @@
       "phase": 10,
       "use_case": null,
       "type": "docs",
-      "status": "in_progress",
+      "status": "in_review",
       "depends_on": ["T-042", "T-043", "T-044"],
       "acceptance_criteria": [],
       "issue": 118,
       "branch": "docs/T-045-final-readme",
-      "pr": null
+      "pr": 123
     }
   ]
 }
