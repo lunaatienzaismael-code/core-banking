@@ -1,0 +1,24 @@
+{
+  "task_id": "T-044",
+  "round": 1,
+  "base": "35f549e0518143b1cb5ab7362244da4341e0fe7f",
+  "head": "cdf6dfce24401ed174dccc868f830d8fa83441d3",
+  "test_run": {"commit": "d02728dc58c8dc5f566ecb95c497f9d69cedc017", "status": "fail", "dirty": false},
+  "ci_e2e": "absent",
+  "verdict": "request_changes",
+  "summary": "docs/agents.md is accurate: records, PRs #100/#111/#114/#119, gate, protected paths and limits all match AUTONOMY.md and the records. Not approvable yet: local run is fail (Docker-bound IT) and no CI check runs exist on head, which records 0031/0033 require as substitute evidence.",
+  "acceptance_criteria": [
+    {"id": "B1", "status": "met", "evidence": "Flow, evaluator, staff records, gate and protected paths described; every linked record (0003,0011,0012,0013,0020,0024,0029,0031,0033) exists and matches its description; PRs #111, #119 (merged, staff-approved) and #114 (plan) verified.", "test": null, "file": "docs/agents.md", "line": 9},
+    {"id": "B2", "status": "met", "evidence": "Limits section covers human-approved as owner's optional soft mark, identity mode B, no four-eyes (record 0003 line 19), owner-owned settings, CI evidence; consistent with AUTONOMY.md lines 25-42.", "test": null, "file": "docs/agents.md", "line": 96},
+    {"id": "B3", "status": "met", "evidence": "No session URLs or emails found. The repo URL contains the owner's GitHub account name (see minor finding); it is already in the schema $id.", "test": null, "file": "docs/agents.md", "line": 91}
+  ],
+  "findings": [
+    {"severity": "blocker", "category": "testing", "defect_type": "other", "file": ".agents/tasks/T-044/logs/test-summary.json", "line": null,
+     "description": "test-summary status is fail (AvroRoundTripIT errors, Docker unavailable) and commit d02728d is not HEAD. Records 0031/0033 accept CI 'Build and test' success on head as substitute, but scripts/gh-rest.sh checks on head returns no check runs (branch not pushed or no PR). No evidence available to approve.",
+     "suggestion": "Push, open draft PR, wait for Build and test (and Autonomy gate) green on head, then run round 2 citing the check run.",
+     "rule": "AUTONOMY.md Review evidence; records 0031, 0033"},
+    {"severity": "nit", "category": "docs", "defect_type": "other", "file": "docs/agents.md", "line": 91,
+     "description": "PR links embed the owner's GitHub account name in absolute URLs; brief B3 bans personal details. Relative '#111' style or a repo-relative link would avoid it.",
+     "suggestion": "Use plain PR numbers or relative links."}
+  ]
+}
