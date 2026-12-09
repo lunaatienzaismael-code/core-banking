@@ -212,3 +212,7 @@ Append-only. One line per event: `YYYY-MM-DD · <task|phase> · <event> · <deta
 2026-12-08 · T-045 · review-1 · approve · evidence: CI check runs on head
 2026-12-08 · T-045 · in_review · PR #123
 2026-12-08 · T-045 · done · PR #123 merged
+2026-12-09 · phase-10 · done · PR #124 merged; its gate run on the head was cancelled by a stale-head label run, owner re-labelled (record 0038)
+2026-12-09 · flow · done · PR #125 merged: gate concurrency keyed by head, label after the head's gate run (records 0038, 0039)
+2026-12-09 · flow · note · PR #126 CI "Build and test" failed on a Maven Central 429 before compile; failed jobs re-run once (record 0043)
+2026-12-09 · flow · done · PR #126 merged: gh-rest checks returns the newest run per name (records 0040, 0041, 0042)
