@@ -224,9 +224,14 @@ SHA may touch only `.agents/`.
 - **Approval** — a PR that touches a protected path, a plan or phase-close
   PR, or any non-task PR: delegate to **staff-engineer** with
   `trigger: approve-pr`, the PR number and its head SHA. On `approve`, commit
-  its record (`.agents/` only), push, and only then
-  `scripts/gh-rest.sh label <pr> staff-approved`: every push removes the
-  label. The gate merges. On `reject`, fix and ask again.
+  its record (`.agents/` only), push, wait in this run until the Autonomy
+  gate run on the new head has completed (`scripts/gh-rest.sh gate-runs
+  <head>`), and only then `scripts/gh-rest.sh label <pr> staff-approved`:
+  every push removes the label, and a label added while that run is still
+  pending races it (record 0038). Its expected `failure` (no approval yet)
+  does not block the label; another red check does. A `startup_failure`
+  is the `gate-startup-failure` stop. The gate merges. On `reject`, fix and
+  ask again.
 - Set `pr` in `tasks.json`, add it to the bookkeeping commit (amend it if
   not pushed yet, otherwise a new `.agents/`-only commit), push.
 - `scripts/gh-rest.sh unlabel <issue> agent:running`. Report the PR link.
