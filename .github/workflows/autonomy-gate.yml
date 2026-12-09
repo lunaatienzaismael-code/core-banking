@@ -14,8 +14,11 @@ permissions:
   contents: write
   pull-requests: write
 
+# One group per PR head: newer events on the same head replace older runs, but
+# an event that still carries a stale head (a label added right after a push)
+# can never cancel the run that judges the current head (record 0038).
 concurrency:
-  group: autonomy-gate-${{ github.event.pull_request.number }}
+  group: autonomy-gate-${{ github.event.pull_request.number }}-${{ github.event.pull_request.head.sha }}
   cancel-in-progress: true
 
 jobs:
