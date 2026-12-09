@@ -24,7 +24,9 @@
 # and state.sh): ONE compact JSON value on stdout.
 #   list-prs     [{"number","title","state":"OPEN|CLOSED|MERGED","draft","head","head_sha","labels":[…]}]
 #   pr-state     {"number","title","state","draft","head","head_sha","labels","body"}
-#   checks       [{"name","status","conclusion"}]          # check runs of the commit
+#   checks       [{"name","status","conclusion"}]          # check runs of the commit:
+#                newest check run per name (highest id), as GitHub's required
+#                checks use; superseded runs are dropped (record 0040)
 #   gate-runs    [{"id","event","status","conclusion","created_at"}]  # Autonomy gate
 #                workflow runs of the commit, newest first. A run that ends in
 #                startup_failure creates no check run, so `checks` cannot see it
@@ -56,6 +58,19 @@ api() { gh api -H "Accept: application/vnd.github+json" "$@"; }
 # Joins the NDJSON lines that `gh api --paginate --jq` prints into one array.
 array() { python3 -c 'import json,sys; print(json.dumps([json.loads(l) for l in sys.stdin if l.strip()], separators=(",",":")))'; }
 
+# Check runs, one per line with `id` -> the newest run of each name, without `id`.
+latest_per_name() {
+  python3 -c '
+import json, sys
+latest = {}
+for line in sys.stdin:
+    if line.strip():
+        run = json.loads(line)
+        if run["name"] not in latest or run["id"] > latest[run["name"]]["id"]:
+            latest[run["name"]] = run
+print(json.dumps([{k: r[k] for k in ("name", "status", "conclusion")} for r in latest.values()], separators=(",", ":")))'
+}
+
 PR_FIELDS='{number, title, state: (if .merged_at then "MERGED" else (.state|ascii_upcase) end), draft, head: .head.ref, head_sha: .head.sha, labels: [.labels[].name]}'
 
 guard_label() {
@@ -79,7 +94,7 @@ case "$cmd" in
   checks)
     [[ $# -eq 1 ]] || die "usage: checks <sha>"
     api --paginate "repos/{owner}/{repo}/commits/$1/check-runs?per_page=100" \
-      --jq '.check_runs[] | {name, status, conclusion}' | array
+      --jq '.check_runs[] | {id, name, status, conclusion}' | latest_per_name
     ;;
   gate-runs)
     [[ $# -eq 1 ]] || die "usage: gate-runs <sha>"
