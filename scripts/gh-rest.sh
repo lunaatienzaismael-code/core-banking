@@ -58,7 +58,7 @@ api() { gh api -H "Accept: application/vnd.github+json" "$@"; }
 # Joins the NDJSON lines that `gh api --paginate --jq` prints into one array.
 array() { python3 -c 'import json,sys; print(json.dumps([json.loads(l) for l in sys.stdin if l.strip()], separators=(",",":")))'; }
 
-# Check runs, one per line with `id` -> the newest run of each name, without `id`.
+# Check runs, one per line with `id` -> the newest run of each name, sorted by name, without `id`.
 latest_per_name() {
   python3 -c '
 import json, sys
@@ -68,7 +68,7 @@ for line in sys.stdin:
         run = json.loads(line)
         if run["name"] not in latest or run["id"] > latest[run["name"]]["id"]:
             latest[run["name"]] = run
-print(json.dumps([{k: r[k] for k in ("name", "status", "conclusion")} for r in latest.values()], separators=(",", ":")))'
+print(json.dumps([{k: r[k] for k in ("name", "status", "conclusion")} for r in sorted(latest.values(), key=lambda r: r["name"])], separators=(",", ":")))'
 }
 
 PR_FIELDS='{number, title, state: (if .merged_at then "MERGED" else (.state|ascii_upcase) end), draft, head: .head.ref, head_sha: .head.sha, labels: [.labels[].name]}'
