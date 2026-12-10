@@ -216,3 +216,4 @@ Append-only. One line per event: `YYYY-MM-DD · <task|phase> · <event> · <deta
 2026-12-09 · flow · done · PR #125 merged: gate concurrency keyed by head, label after the head's gate run (records 0038, 0039)
 2026-12-09 · flow · note · PR #126 CI "Build and test" failed on a Maven Central 429 before compile; failed jobs re-run once (record 0043)
 2026-12-09 · flow · done · PR #126 merged: gh-rest checks returns the newest run per name (records 0040, 0041, 0042)
+2026-12-10 · release · note · milestone 10 closed (record 0045); tag v1.0.0 push failed (sideband disconnect), pending
