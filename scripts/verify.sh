@@ -9,7 +9,6 @@
 # - exit 0 when `stop_hook_active` is true (a previous block already made the
 #   agent continue; never loop);
 # - exit 2 when .github/CODEOWNERS drifted from .agents/protected-paths.txt;
-# - exit 2 when .github/CODEOWNERS drifted from .agents/protected-paths.txt;
 # - exit 0 when nothing outside .agents/, docs/ and *.md differs from
 #   origin/main;
 # - exit 0 when this exact tree already passed (stamp in target/);
