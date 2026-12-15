@@ -90,6 +90,19 @@
     </dependencyManagement>
 
     <repositories>
+        <!-- Maven Central first: repositories declared in a POM are tried before the super-POM's Central, so
+             without this every lookup went to Confluent first. A repository with the id `central` replaces the
+             built-in one and, declared first, answers first. -->
+        <repository>
+            <releases>
+                <enabled>true</enabled>
+            </releases>
+            <snapshots>
+                <enabled>false</enabled>
+            </snapshots>
+            <id>central</id>
+            <url>https://repo.maven.apache.org/maven2</url>
+        </repository>
         <!-- Confluent's serializers and Schema Registry client are not on Maven Central. Maven cannot limit a
              repository to some artifacts, so it is declared once here, releases only. -->
         <repository>
