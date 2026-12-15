@@ -218,3 +218,7 @@ Append-only. One line per event: `YYYY-MM-DD · <task|phase> · <event> · <deta
 2026-12-09 · flow · done · PR #126 merged: gh-rest checks returns the newest run per name (records 0040, 0041, 0042)
 2026-12-10 · release · note · milestone 10 closed (record 0045); tag v1.0.0 push failed (sideband disconnect), pending
 2026-12-13 · release · done · tag v1.0.0 pushed by the owner at 0c9f8c8 (annotated; records 0045, 0046)
+2026-12-15 · flow · note · PR #129 e2e PaymentSagaIT timeout on fca3984 (run 49511119930), green after rebase on 87adf58; unexplained, occurrence 1 (record 0054)
+2026-12-15 · flow · note · PR #131 Central 429 on e584e4c (job 152446503237) and Docker image wrapper fetch (job 152449470574), green after rebase on 13d5f73; occurrence 2 (records 0055, 0056)
+2026-12-15 · flow · note · PR #129 Docker image wrapper fetch failed on f6623ab (job 152461372259), green on one re-run; Central occurrence 3, CI issue #132 (record 0057)
+2026-12-15 · flow · done · PRs #129 (#84), #130 (#76) and #131 (#82) merged as non-task PRs (records 0048-0057); issues #76, #82, #84 closed
