@@ -8,6 +8,8 @@
 #
 # - exit 0 when `stop_hook_active` is true (a previous block already made the
 #   agent continue; never loop);
+# - exit 2 when .github/CODEOWNERS drifted from .agents/protected-paths.txt;
+# - exit 2 when .github/CODEOWNERS drifted from .agents/protected-paths.txt;
 # - exit 0 when nothing outside .agents/, docs/ and *.md differs from
 #   origin/main;
 # - exit 0 when this exact tree already passed (stamp in target/);
@@ -21,6 +23,12 @@ cd "$ROOT"
 input="$(cat)"
 active="$(python3 -c 'import json,sys; print(str(json.loads(sys.argv[1] or "{}").get("stop_hook_active", False)).lower())' "$input")"
 [[ "$active" == "true" ]] && exit 0
+
+# CODEOWNERS must match .agents/protected-paths.txt. Checked before the early
+# exit below: the list lives under .agents/, which that exit ignores.
+if ! "$ROOT/scripts/guard-paths.sh" --check-codeowners >&2; then
+  exit 2
+fi
 
 base="$(git merge-base origin/main HEAD 2>/dev/null || echo origin/main)"
 changed="$( { git diff --name-only "$base"; git ls-files --others --exclude-standard; } \

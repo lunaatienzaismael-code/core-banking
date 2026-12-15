@@ -28,6 +28,10 @@ jobs:
           java-version: "21"
           cache: maven
 
+      # CODEOWNERS is generated from .agents/protected-paths.txt; fail when it drifted.
+      - name: CODEOWNERS in sync
+        run: scripts/guard-paths.sh --check-codeowners
+
       # Spotless, unit tests + ArchUnit (Surefire), Testcontainers ITs (Failsafe), JaCoCo check.
       - name: Verify
         run: ./mvnw -B verify
