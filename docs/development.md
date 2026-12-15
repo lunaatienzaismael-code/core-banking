@@ -30,7 +30,7 @@ build until it was fixed:
 | `SchemaCompatibilityTest`: `No release tag found` | The cloud clone has no tags | `git fetch --tags origin` |
 | `Could not find a valid Docker environment` | `dockerd` is not running | Start `dockerd` |
 | `429 Too Many Requests` from Docker Hub | Anonymous pulls from a shared egress IP | Registry mirror `mirror.gcr.io` in `/etc/docker/daemon.json` |
-| `docker build` cannot download Maven | The build container gets neither the proxy nor its CA | Not fixed: e2e runs in CI (issue #76) |
+| `docker build` cannot download Maven | The build container gets neither the proxy nor its CA | `scripts/e2e.sh` builds on the host network and passes the proxy and its CA (`PROXY_CA_FILE`, default `SSL_CERT_FILE`) as a build arg and secret; `scripts/docker-proxy.sh` uses them |
 | `git push` → `403 … Claude doesn't have GitHub access` | Claude GitHub App not installed on the repository | Install the App on the repository |
 | `gh pr …`, `gh issue …`: `GitHub GraphQL is not available` | The GitHub proxy blocks GraphQL | Use `gh api` with REST endpoints |
 
